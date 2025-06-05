@@ -1,0 +1,23 @@
+init_from: "resume"
+out_dir: "out-sherlock/GPT-uniform"
+out_dir2: "out-sherlock/GPT-sentence"
+num_samples: 10
+max_new_tokens: 500
+temperature: 1.0
+top_k: 100
+seed: 1337
+device: "cuda"
+dtype: "float16"
+start_text:
+  - "There's got to be a motive"
+  - "A kitchen match"
+  - "twisted mind"
+  - "pitch darkness"
+  - "There was no outcry"
+  - "I was lucky"
+  - "Captain, this"
+  - "he whispered"
+  - "brain-probers"
+  - "A feeling of"
+n_list: [50, 100, 200, 500, 1000, 2000, 5000]
+sampled_from: ["unif"]
