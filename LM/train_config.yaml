@@ -1,7 +1,7 @@
 model_name: "gpt2"
 dataset: "shakespeare"
 device: "cuda"
-dataset_size: 20000
+dataset_size: 10000
 block_size: 1024
 val_size: 5000
 batch_size: 1
@@ -11,4 +11,4 @@ eval_interval: 10
 eval_size: 100
 runs: [50,100,200,300,400,500,1000,2000,3000,4000,5000]
 out_dir: "out-shakespeare/GPT-sentence"
-allocation_file: "alloc_20000_10000-shakespeare-different-lengths-sentence.pkl"
+allocation_file: "alloc_10000_5000-shakespeare-different-lengths.pkl"

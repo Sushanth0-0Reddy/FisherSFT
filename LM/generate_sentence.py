@@ -56,7 +56,11 @@ def main(config_path="generate_config.yaml"):
     np.random.seed(config['seed'])
     torch.manual_seed(config['seed'])
     torch.cuda.manual_seed(config['seed'])
-    device = config['device']
+    # Prefer CUDA if requested and available; otherwise fall back to CPU.
+    requested_device = config.get('device', 'cpu')
+    device = 'cuda' if ('cuda' in requested_device and torch.cuda.is_available()) else 'cpu'
+    if device != requested_device:
+        print(f"[generate] Requested device '{requested_device}' not available; using '{device}' instead.")
     device_type = 'cuda' if 'cuda' in device else 'cpu'
     dtype = config.get('dtype', 'float16')
     ptdtype = {'float32': torch.float32, 'bfloat16': torch.bfloat16, 'float16': torch.float16}[dtype]

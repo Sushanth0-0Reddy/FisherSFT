@@ -1,0 +1,43 @@
+# Defaults match your original hardcoded values exactly, plus seed.
+
+seed: 0
+
+d: 10
+num_tokens: 20
+num_sentences: 10000
+sigma: 0.5
+
+# Sentence length: np.random.geometric(p) + 1
+geom_p_train: 0.5
+geom_p_val: 0.5
+
+runs: 20
+
+# Exactly your hardcoded n = 2000
+alloc_n: 2000
+
+n_list:
+  # Defaults reproduce: np.arange(num_sentences // 100, 2 * num_sentences // 10 + 100, 100)
+  start: 100   # num_sentences // 100 for num_sentences=10000
+  stop: 2100   # 2 * num_sentences // 10 + 100
+  step: 100
+
+# Default order matches your original loop
+methods:
+  - Uniform
+  - OD
+  - Sentence
+  - Average
+  - kde
+  - Cluster
+
+kde:
+  B: 100
+  R: 20
+
+cluster:
+  n_clusters: 20
+  lambda: 0.1
+  random_state: 0
+
+output_path: "./results/results_synthetic.pkl"

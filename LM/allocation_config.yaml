@@ -1,5 +1,5 @@
 model_name: "gpt2"
-dataset: "scifi"
+dataset: "shakespeare"
 device: "cuda"
 dataset_size: 10000
 block_size: 1024
@@ -10,4 +10,4 @@ chunk_size: 1
 batch_size: 8
 topk: 100
 data_dir: "data"
-output_allocation: "alloc_{dataset_size}_{n}-scifi-different-lengths.pkl"
+output_allocation: "alloc_{dataset_size}_{n}-shakespeare-different-lengths.pkl"

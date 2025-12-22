@@ -1,6 +1,7 @@
 init_from: "resume"
-out_dir: "out-sherlock/GPT-uniform"
-out_dir2: "out-sherlock/GPT-sentence"
+# Use the same directories that train.py writes to for shakespeare
+out_dir: "out-shakespeare/GPT-sentence"
+out_dir2: "out-shakespeare/GPT-sentence"
 num_samples: 10
 max_new_tokens: 500
 temperature: 1.0

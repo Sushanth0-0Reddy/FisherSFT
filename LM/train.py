@@ -156,7 +156,17 @@ def train_loop(x_train, y_train, attention_mask, alloc, config, tokenizer, x_val
 
 def main(config_path="train_config.yaml"):
     config = load_config(config_path)
-    device = config['device']
+
+    # Match the random sampling used in allocation.py so that alloc indices
+    # refer to the exact same sentence windows.
+    np.random.seed(0)
+    torch.manual_seed(0)
+
+    # Prefer CUDA if requested and available; otherwise fall back to CPU.
+    requested_device = config.get('device', 'cpu')
+    device = 'cuda' if ('cuda' in requested_device and torch.cuda.is_available()) else 'cpu'
+    if device != requested_device:
+        print(f"[train] Requested device '{requested_device}' not available; using '{device}' instead.")
     tokenizer = AutoTokenizer.from_pretrained(config['model_name'])
     alloc = try_load_allocation(config['allocation_file'])
     x_train, y_train, attention_mask, x_val, y_val, attention_mask_val = prepare_data(config, tokenizer)

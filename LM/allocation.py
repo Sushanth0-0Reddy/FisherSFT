@@ -7,6 +7,8 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from transformers import AutoTokenizer, AutoModel
 from tqdm import tqdm
+import subprocess
+import sys
 
 def load_config(config_path="allocation_config.yaml"):
     """Load YAML config file."""
@@ -28,6 +30,37 @@ def prepare_data(config, tokenizer):
         ) for num, i in enumerate(ix)
     ])
     return x_train, token_lengths
+
+
+def ensure_dataset_prepared(config):
+    """
+    Ensure train.bin / val.bin exist for the configured dataset.
+    For dataset == 'shakespeare', this runs LM/data/shakespeare/prepare.py if needed.
+    """
+    # data_dir is relative ("data/shakespeare") when running from LM/
+    data_dir = os.path.join(config['data_dir'], config['dataset'])
+    os.makedirs(data_dir, exist_ok=True)
+    train_bin = os.path.join(data_dir, 'train.bin')
+    val_bin = os.path.join(data_dir, 'val.bin')
+
+    if os.path.exists(train_bin) and os.path.exists(val_bin):
+        return
+
+    if config['dataset'] == "shakespeare":
+        # LM/data/shakespeare/prepare.py
+        script_path = os.path.join(
+            os.path.dirname(__file__),
+            "data",
+            "shakespeare",
+            "prepare.py",
+        )
+        print(f"[allocation] train/val binaries not found, running {script_path}")
+        subprocess.run([sys.executable, script_path], check=True)
+    else:
+        raise FileNotFoundError(
+            f"train.bin / val.bin not found in {data_dir} and no automatic "
+            f"preparation is defined for dataset='{config['dataset']}'."
+        )
 
 class Data(Dataset):
     """Pairwise dataset for train reward model."""
@@ -104,8 +137,14 @@ def main(config_path="allocation_config.yaml"):
     config = load_config(config_path)
     np.random.seed(0)
     torch.manual_seed(0)
-    device = config['device']
+    # Prefer CUDA if requested and available; otherwise fall back to CPU.
+    requested_device = config.get('device', 'cpu')
+    device = 'cuda' if ('cuda' in requested_device and torch.cuda.is_available()) else 'cpu'
+    if device != requested_device:
+        print(f"[allocation] Requested device '{requested_device}' not available; using '{device}' instead.")
     tokenizer = AutoTokenizer.from_pretrained(config['model_name'])
+    # Make sure data/shakespeare/{train,val}.bin exist (for shakespeare) before memmap
+    ensure_dataset_prepared(config)
     x_train, token_lengths = prepare_data(config, tokenizer)
     dataset = Data(x_train, token_lengths, config['block_size'])
     train_dataloader = DataLoader(dataset, batch_size=config['batch_size'])
@@ -124,6 +163,9 @@ def main(config_path="allocation_config.yaml"):
     output_path = config['output_allocation'].format(
         dataset_size=config['dataset_size'], n=config['n']
     )
+    output_dir = os.path.dirname(output_path)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
     with open(output_path, 'wb') as f:
         pickle.dump(alloc, f)
     print("Allocation saved to", output_path)
