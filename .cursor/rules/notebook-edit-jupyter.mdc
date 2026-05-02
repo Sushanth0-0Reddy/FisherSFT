@@ -1,0 +1,23 @@
+---
+description: Edit Jupyter notebooks with EditNotebook — not raw JSON or ad-hoc scripts.
+globs: **/*.ipynb
+alwaysApply: false
+---
+
+# Jupyter notebook edits
+
+When changing files matching `**/*.ipynb`:
+
+## Required tool
+
+- Use **`EditNotebook`** (`edit_notebook`) for cell edits — create, edit, delete, or reorder cells as needed.
+
+## Avoid
+
+- Do **not** edit the notebook JSON directly (whole-file overwrite or fragile search/replace inside `.ipynb` text).
+- Do **not** use shell/Python one-off scripts that patch `.ipynb` as raw JSON unless `EditNotebook` cannot do the job.
+
+## Why
+
+- Preserves correct cell IDs, outputs, metadata, and structure.
+- Gives a clearer, safer editing workflow than manipulating JSON by hand.

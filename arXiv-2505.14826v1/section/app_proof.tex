@@ -1,0 +1,367 @@
+\curvatureProp*
+\begin{proof}
+
+We derive an upper bound on $\normw{\x_{i,j}}{\bar{\Sigma}_n^{-1}}$, where $\x_{i,j} \in \realset^d$ is a feature vector and $\bar{\Sigma}_n \in \realset^{d \times d}$ is a design matrix obtained by greedy log-determinant maximization. Let $\cD = \set{\x_{i,j}: i\in [N], j \in [M_i]}$ be a dataset of $N$ data points such that $\normw{\x_{i,j}}{2} \leq 1$. Let $I_t \in [N]$ be the index of the $t$-th chosen feature vector and $\cS_t = \set{I_\ell}_{\ell = 1}^t$ be the first $t$ chosen feature vectors. For simplicity we use $\bar{\Sigma}_{\cS_n}$ and $\bar{\Sigma}_{n}$ interchangeably. Let
+\begin{align*}
+    \bar{\Sigma}_{t} = \sigma_0^2 \bm{I} + \sum_{i \in \cS_t} \sum_{j = 1}^{M_i} \x_{i,j}\x_{i,j}^\top
+\end{align*}
+% \begin{align*}
+%   \Sigma_t
+%   = \sigma_0^{-2} I_d + \sum_{i \in \cS_t} \phi_i \phi_i\T\,,
+% \end{align*}
+where $\sigma_0 > 0$ is a constant that guarantees that $\Sigma_0$ is well defined.
+
+The $t$-th feature vector is chosen as
+\begin{align}
+  I_t
+  = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+  \log\det \left(\bar{\Sigma}_{t - 1} + \sum_{j=1}^{M_t}\x_{t,j}\x_{t,j}\T\right)\,.
+  \label{eq:greedy logdet maximization}
+\end{align}
+% Then, under appropriate assumptions,
+% \begin{align*}
+%   \max_{i \in [N]} \normw{\phi_i}{\Sigma_n^{-1}}^2
+%   = \max_{i \in [N]} \phi_i\T \Sigma_n^{-1} \phi_i
+%   = \tilde{O}(\kappa d / n)\,,
+% \end{align*}
+% where $\kappa \geq 1$ characterizes the diversity of dataset $\cD$. We start with the following observation.
+
+\begin{lemma}
+\label{lem:variance monotonicity} For any $i \in [N]$ and $t \in [n]$,
+\begin{align*}
+  \sum_{j=1}^{M_i}\x_{i,j}\T\bar{\Sigma}_t^{-1} \x_{i,j}
+  \leq \sum_{j=1}^{M_i}\x_{i,j}\T\bar{\Sigma}_{t-1}^{-1} \x_{i,j}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Define the matrix
+\[
+X \;=\; \begin{bmatrix}
+\x_{i,1} & \x_{i,2} & \cdots & \x_{i,M_t}
+\end{bmatrix},
+\]
+so that each $\x_{i,j}$ is a column of $X$. Then we can write
+\[
+\sum_{i=1}^{M_t} \x_{i,j}\,\x_{i,j}^T \;=\; X\,X^T.
+\]
+Hence we want to find the inverse of
+\[
+\Sigma_{t-1} + X\,X^T.
+\]
+
+Using \textbf{Sherman--Morrison--Woodbury identity}, which states that for an invertible matrix $A$ and any matrices $U, C, V$ of compatible dimensions (with $C$ also invertible), one has
+\[
+\bigl(A + U\,C\,V\bigr)^{-1}
+\;=\;
+A^{-1}
+\;-\;
+A^{-1} \,U\,\bigl(C^{-1} + V\,A^{-1}\,U\bigr)^{-1}\,V\,A^{-1}.
+\]
+
+In our case, we set
+\[
+A = \Sigma_{t-1}, \quad U = X, \quad C = I_{M_t}, \quad V = X^T,
+\]
+where $I_{M_t}$ is the $M_t\times M_t$ identity matrix. Then
+\[
+A + U\,C\,V \;=\; \Sigma_{t-1} + X\,I_n\,X^T \;=\; \Sigma_{t-1} + X\,X^T.
+\]
+By applying the identity, we get
+\[
+(\Sigma_{t-1} + X\,X^T)^{-1}
+\;=\;
+\Sigma_{t-1}^{-1}
+\;-\;
+\Sigma_{t-1}^{-1} \,X
+\,\bigl(I_{M_t} + X^T\,\Sigma_{t-1}^{-1}\,X\bigr)^{-1}
+\,X^T\,\Sigma_{t-1}^{-1}.
+\]
+which implies
+\begin{align*}
+  \bar{\Sigma}_t^{-1}
+  \preceq \bar{\Sigma}_{t - 1}^{-1}\,,
+\end{align*}
+we get $v\T \Sigma_t^{-1} v \leq v\T \Sigma_{t - 1}^{-1} v$ for any vector $v \in \realset^d$. This concludes the proof.
+\end{proof}
+
+\noindent \cref{lem:variance monotonicity} implies that
+\begin{align*}
+  \sum_{j=1}^{M_i}\x_{i,j}\T\bar{\Sigma}_n^{-1} \x_{i,j}
+  \leq \frac{1}{n} \sum_{t=1}^{n} \sum_{j=1}^{M_i}\x_{i,j}\T\bar{\Sigma}_{t}^{-1} \x_{i,j}.
+\end{align*}
+holds for any $i \in [N]$. This allows us to attribute the quality of the solution to individual greedy steps in \eqref{eq:greedy logdet maximization}. 
+
+% The next step is to relate $\sum_{j=1}^{M_i}\x_{i,j}\T \bar{\Sigma}_{t - 1}^{-1} \x_{i,j}$ to $\sum_{j=1}^{M_i}\x_{I_t,j}\T \bar{\Sigma}_{t - 1}^{-1} \x_{I_t,j}$. The key observation is that
+% \begin{align*}
+%   I_t
+%   & = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+%   \log\det \left(\bar{\Sigma}_{t - 1} + \sum_{j=1}^{M_t}\x_{t,j}\x_{t,j}\T\right)
+%   = \argmax_{i \in [N] \setminus \cS_{t - 1}} \log\det\left(I_d +
+%   \sum_{j=1}^{M_i}\bar{\Sigma}_{t - 1}^{- \frac{1}{2}} \x_{t,j}\x_{t,j}\T \bar{\Sigma}_{t - 1}^{- \frac{1}{2}}\right) \\
+%   & = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+%   \log\left(1 + \sum_{j=1}^{M_t} \x_{t,j}\T \bar{\Sigma}_{t - 1}^{-1} \x_{t,j}\right)
+%   = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+%   \sum_{j=1}^{M_t} \x_{t,j}\T \bar{\Sigma}_{t - 1}^{-1} \x_{t,j}\,.
+% \end{align*}
+% The second equality holds because $\bar{\Sigma}_{t - 1}$ is fixed when $I_t$ is selected. The last equality holds because the logarithm is a monotone function. It follows that $I_t$ is the index of the feature vector with the maximum variance in $[N] \setminus \cS_{t - 1}$.
+
+If the scope of the maximization was $i \in [N]$, the inequality $\sum_{j=1}^{M_i} \x_{i,j}\T \bar{\Sigma}_{t - 1}^{-1} \x_{i,j} \leq \sum_{j=1}^{M_t} \x_{I_t,j}\T \bar{\Sigma}_{t - 1}^{-1} \x_{I_t,j}$ would hold for any $i \in [N]$. Since the scope is $i \in [N] \setminus \cS_{t - 1}$, we make \cref{ass:diverse-feature-vectors}.
+
+% \begin{assumption}
+% \label{ass:diverse feature vectors} There exists a constant $\kappa \geq 1$ such that for any subset $\cS$ 
+% \begin{align*}
+%   \sum_{j=1}^{M_i} \x_{i,j}\T \bar{\Sigma}_{\cS}^{-1} \x_{i,j} \leq \kappa \sum_{j=1}^{N_m} \x_{m,j}\T \bar{\Sigma}_{\cS}^{-1} \x_{m,j}
+% \end{align*}
+% holds for any $i \in \cS$ and $m \in [N]\setminus \cS$.
+% \end{assumption}
+
+\noindent We also use the following logarithmic transformation.
+
+\begin{lemma}
+\label{lem:logarithmic transformation} For any $i \in [N]$ and $t \in [n]$,
+\begin{align*}
+  \sum_{j=1}^{M_i} \x_{i,j}\T \Sigma_{t - 1}^{-1} \x_{i,j}
+  \leq \frac{\sigma_0^{-2} \log\left(1 + \frac{\sigma_0^{-2} n M}{d}\right)}
+  {\log(1 + \sigma_0^{-2})} \frac{\kappa d}{n}\,.
+\end{align*}
+\end{lemma}
+\begin{proof}
+We start with an upper bound on $\sum_{j=1}^{M_i} \x_{i,j}\T \Sigma_{t - 1}^{-1} \x_{i,j}$. By Weyl's inequalities, we have
+\begin{align*}
+  \lambda_1(\Sigma_{t - 1}^{-1})
+  = \lambda_d^{-1}(\Sigma_{t - 1})
+  \leq \lambda_d^{-1}(\sigma_0^{2} I_d)
+  = \sigma_0^{-2}\,.
+\end{align*}
+Therefore, under the assumption that $\normw{\x_{i,j}}{2} \leq 1$, we have $\sum_{j=1}^{M_i} \x_{i,j}\T \Sigma_{t - 1}^{-1} \x_{i,j} \leq \sigma_0^{-2} M_i$. Now note that for any $x \in [0, u]$,
+\begin{align*}
+  x
+  = \frac{x}{\log(1 + x)} \log(1 + x)
+  \leq \left(\max_{x \in [0, u]} \frac{x}{\log(1 + x)}\right) \log(1 + x)
+  = \frac{u}{\log(1 + u)} \log(1 + x)\,.
+\end{align*}
+Finally, we set $x = \sum_{j=1}^{M_i} \x_{i,j}\T \Sigma_{t - 1}^{-1} \x_{i,j}$ and $u = \sigma_0^{-2} M_i$, and get our claim.
+\end{proof}
+
+\begin{assumption}
+\label{ass:diverse feature vectors} There exists a constant $\kappa \geq 1$ such that
+\begin{align*}
+\log\det(I_d + \sum_{j=1}^{M_i} \Sigma_{t-1}^{-1/2} x_{i,j}x_{i,j}^\top \Sigma_{t-1}^{-1/2})
+& \leq \kappa \log\det(I_d + \sum_{j=1}^{M_{I_t}} \Sigma_{t-1}^{-1/2} x_{I_t,j}x_{I_t,j}^\top \Sigma_{t-1}^{-1/2})
+\end{align*}
+holds for any $i \in \mathcal{S}_{t-1}$ and $t \in [n]$.
+\end{assumption}
+
+\noindent Now we apply \cref{ass:diverse feature vectors} and \cref{lem:logarithmic transformation}, use the telescoping property of the sum, and $M = \max_{i \in [N]} M_i$ to get
+
+\begin{align*}
+  \sum_{t = 1}^n \sum_{j=1}^{M_i} \x_{i,j}\T \Sigma_{t - 1}^{-1} \x_{i,j}
+  &\leq \sum_{t=1}^n \sum_{j=1}^{M_i} \frac{\sigma_0^{-2}}{\log(1+\sigma_0^{-2})} \log(1 + x_{i,j}^\top \Sigma_{t-1}^{-1}  x_{i,j}) \\
+  &\leq \frac{\sigma_0^{-2}}{\log(1+\sigma_0^{-2})} \sum_{t=1}^n \sum_{j=1}^{M_i}  \log\det(I_{d} + \Sigma_{t-1}^{-1/2} x_{i,j}x_{i,j}^\top \Sigma_{t-1}^{-1/2}) \\
+  &\leq \frac{\sigma_0^{-2} M_i}{\log(1+\sigma_0^{-2})}  \sum_{t=1}^n  \log\det(I_d + \frac1{M_i} \sum_{j=1}^{M_i} \Sigma_{t-1}^{-1/2} x_{i,j}x_{i,j}^\top \Sigma_{t-1}^{-1/2}) \\
+  & \leq \frac{\sigma_0^{-2} M}{\log(1+\sigma_0^{-2})}  \sum_{t=1}^n  \log\det(I_d + \sum_{j=1}^{M_i} \Sigma_{t-1}^{-1/2} x_{i,j}x_{i,j}^\top \Sigma_{t-1}^{-1/2}) \\
+  & \leq \frac{\sigma_0^{-2} M}{\log(1+\sigma_0^{-2})}  \sum_{t=1}^n  \kappa \log\det(I_d + \sum_{j=1}^{M_{I_t}} \Sigma_{t-1}^{-1/2} x_{I_t,j}x_{I_t,j}^\top \Sigma_{t-1}^{-1/2}) \\
+  & = \frac{\kappa \sigma_0^{-2} M}{\log(1+\sigma_0^{-2})} \sum_{t=1}^n  \log\det(\Sigma_{t-1} + \sum_{j=1}^{M_{I_t}} x_{I_t,j}x_{I_t,j}^\top) - \log\det(\Sigma_{t-1}) \\
+  & = \frac{\kappa \sigma_0^{-2} M}{\log(1+\sigma_0^{-2})} \sum_{t=1}^n \log\det(\Sigma_{t}) - \log\det(\Sigma_{t-1}) \\
+  & = \frac{\kappa \sigma_0^{-2} M}{\log(1+\sigma_0^{-2})} (\log\det(\Sigma_{n}) - \log\det(\Sigma_{0})) \\
+  & = \frac{\kappa \sigma_0^{-2} M}{\log(1+\sigma_0^{-2})} (\log\det(\Sigma_{n}) - d \log(\sigma_{0}^2))
+\end{align*}
+
+Furthermore,
+\begin{align*}
+  \log\det(\Sigma_n )
+  & \leq d \log\left(\frac{1}{d}
+  \trace\left(\Sigma_n\right)\right)
+  = d \log\left(1 + \frac{1}{d} \sum_{t = 1}^n
+  \trace\left(\sum_{j=1}^{M_{I_t}} \x_{I_t,j} \x_{I_t,j}^\top
+  \right)\right) \\
+  & = d \log\left(\sigma_0^2 I_d + \frac{1}{d} \sum_{t = 1}^n
+  \sum_{j=1}^{M_{I_t}} \x_{I_t,j}\T x_{I_t,j}\right)
+  \leq d \log\left( \sigma_0^{2} + \frac{n M}{d}\right)\,.
+\end{align*}
+Finally, we combine all claims and get
+\begin{align*}
+  \max_{i \in [N]} \sum_{j=1}^{M_i} \x_{i,j}\T \Sigma_{n}^{-1} \x_{i,j}
+  \leq \frac{\kappa}{n} \frac{\sigma_0^{-2} M}{\log(1+\sigma_0^{-2})} (d \log\det(\frac1d \mathrm{tr}(\sum_{t=1}^n \sum_{j=1}^{M_{I_t}} x_{i,j} x_{i,j}^\top)) - d\log(\sigma_{0}))
+  \leq \frac{\sigma_0^{-2} \log\left(1 + \frac{\sigma_0^{-2} n M}{d}\right)}
+  {\log(1 + \sigma_0^{-2})} \frac{\kappa d}{n}\,.
+\end{align*}
+This concludes the proof.
+
+
+\end{proof}
+\stronglyConvexLemma*
+\begin{proof}
+    Using Taylor's expansion
+\begin{align*}
+    \cL_{\cS}(\Theta^*) + \langle \nabla \cL_{\cS}(\Theta_*), \hat{\Theta} - \Theta^* \rangle + \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle = \cL_{\cS}(\hat{\Theta})
+\end{align*}
+The Hessian is given by
+\begin{align*}
+    \nabla^2 \cL_{\cS}(\Theta) &= \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} (\text{diag}(\mathbf{p}_{i,j}) - \mathbf{p}_{i,j}\mathbf{p}_{i,j}^\top) \otimes (\x_{i,j}\x_{i,j}^\top)
+\end{align*}
+where $\mathbf{p}_{i,j} = p(y_{i,j}| \x_{i,j};\Theta)$. Now using Claim 1 from \cite{hajek} we have
+\begin{align*}
+    e^{2\alpha} (\text{diag}(\mathbf{p}_{i,j}) - \mathbf{p}_{i,j}\mathbf{p}_{i,j}^\top) \succeq \frac{1}{L} \mathbf{I}_L + \frac{1}{L^2} \1\1^{\top}
+\end{align*}
+where $\alpha = \max_{i,j} |\theta_{*,y_{i,j}}^\top \x_{i,j}| \leq 1$. Therefore we have
+\begin{align*}
+    \nabla^2 \cL_{\cS}(\Theta) &= \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} (\text{diag}(\mathbf{p}_{i,j}) - \mathbf{p}_{i,j}\mathbf{p}_{i,j}^\top) \otimes (\x_{i,j}\x_{i,j}^\top)\\
+    & \succeq \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \left( \frac{e^{-2\alpha}}{L} \bI_{L\times L} - \frac{e^{-2\alpha}}{L^2} \1\1^{\top} \right) \otimes (\x_{i,j}\x_{i,j}^\top)
+\end{align*}
+Now consider $\langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle$. We can express this as follows:
+\begin{align*}
+    \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle & = \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \sum_{k,k'} \left(\sqrt{\text{diag}(p_{i,j})}\Delta \Theta_{\cdot,k}\right)^\top\left(\sqrt{\text{diag}(p_{i,j})}\Delta \Theta_{\cdot,k'}\right) \left(\x_{i,j} \x_{i,j}^\top\right)_{k,k'} \\
+    & \qquad - \langle \Delta\Theta_{\cdot,k}^{\top} p_{i,j}, \Delta\Theta_{\cdot,k'}^{\top} p_{i,j}\rangle (\x_{i,j} \x_{i,j}^{\top})_{k,k'}\\
+    & = \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \Bigg( \text{Tr}\Big(\sqrt{\text{diag}(p_{i,j})}\Delta \Theta^\top (\x_{i,j} \x_{i,j}^\top) \sqrt{\text{diag}(p_{i,j})}\Delta \Theta \Big) \\
+    & \qquad\qquad - \text{Tr}\Big(p_{i,j}^\top\; \Delta\Theta\; \x_{i,j}\x_{i,j}^{\top}\;\Delta\Theta\; p_{i,j}\Big) \Bigg)\\
+    & = \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \text{Tr} \bigg( \x_{i,j}^\top \Delta\Theta \Big(\text{diag}(p_{i,j}) - p_{i,j}p_{i,j}^\top \Big) \Delta\Theta^\top \x_{i,j}  \bigg)\\
+    & \geq \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \text{Tr} \bigg( \x_{i,j}^\top \Delta\Theta \left( \frac{e^{-2\alpha}}{L} \bI_{L\times L} - \frac{e^{-2\alpha}}{L^2} \1\1^{\top} \right) \Delta\Theta^\top \x_{i,j}  \bigg)
+\end{align*}
+Now observe that $\Delta \Theta \1 = 0$ follows from Assumption~\ref{asmp:feature} and solution $\hat{\Theta}$. Therefore,
+\begin{align*}
+    \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle & \geq \frac{e^{-2\alpha}}{nL} \sum_{i \in \cS} \sum_{j=1}^{M_i} \text{Tr} (\Delta\Theta^\top \x_{i,j}\x_{i,j}^\top \Delta\Theta )\\
+    & = \frac{e^{-2\alpha}}{L} \text{Tr}(\Theta^\top \Sigma_{\cS} \Theta)\\
+    & = \frac{e^{-2\alpha}}{L} \text{Tr}\Big(\Theta^\top \sqrt{\Sigma_{\cS}} \sqrt{\Sigma_{\cS}} \Theta\Big)\\
+    & = \frac{e^{-2\alpha}}{L} \|\Sigma \Delta \Theta\|_{F}^2\\
+    & \geq \frac{e^{-2\alpha}}{L^2}\bigg(\sum_{\ell} \|\Delta \theta_{\ell}\|_{\Sigma_{\cS}}\bigg)^2
+\end{align*}
+\end{proof}
+
+\gradientBound*
+\begin{proof}
+First observe that $\|\nabla_{\ell} \cL_{\cS}(\Theta)\|_{\bar{\Sigma}_{\cS_n}^{-1}}^2 = n \|\nabla_{\ell} \cL_{\cS}(\Theta)\|_{{\Sigma}_{\cS_n}^{-1}}^2$ where ${\Sigma}_{\cS_n} = \frac{1}{n} \bar{\Sigma}_{\cS_n}$. Next recall that the gradient is given by
+\begin{align*}
+        \nabla \cL_{\cS}(\Theta)
+        &= \frac{1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]} \vec\Big(\x_{i,j} \otimes \big(p(y_{i,j}| \x_{i,j};\Theta) - \1(y_{i,j})\big) \Big).
+\end{align*}
+Therefore
+\begin{align*}
+    \nabla_{\ell} \cL_{\cS}(\Theta)
+        &= \frac{1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]} \x_{i,j}  \big(p(y_{i,j} = \ell| \x_{i,j};\Theta) - \I(y_{i,j} = \ell)\big).
+\end{align*}
+Define $X \in \R^{n M_i \times d}$ as the matrix whose rows are $\x_{i,j}, i \in \cS, j \in [M_i]$, and $V^{\ell}$ be the $n M_i$ dimensional vector whose entries are $p(y_{i,j} = \ell| \x_{i,j};\Theta) - \I(y_{i,j} = \ell)$, i.e.,
+\begin{align*}
+    V^{\ell}_{ij} = \frac{\exp(\Theta_{\ell}^\top \x_{i,j})}{\sum_{\ell' = 1}^{L}\exp(\Theta_{\ell'}^\top \x_{i,j})} - \I(y_{i,j} = \ell).
+\end{align*}
+Note that $\E [V^{\ell}] = 0$ and $\big|V^{\ell}_{ij}\big| \leq 2$, which implies $V$ is 4 sub-Gaussian. Therefore
+\begin{align*}
+    \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|^2_{\Sigma_{\cS}^{-1}} = \frac{1}{n^2} (V^{\ell})^{\top} X \Sigma_{\cS} X^\top V^{\ell} \leq \frac{1}{n} \|V^{\ell}\|^2_2
+\end{align*}
+Using Bernstein's inequality, with probability $1-\delta,$ for some constant $C>0$
+\begin{align*}
+    \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|^2_{\Sigma_{\cS}^{-1}} \leq C \; \frac{(d + \log(1/\delta))}{n}
+\end{align*}
+Taking a union bound over all $\ell \in [L]$ we have with probability $1-\delta$, for some constant $C>0$
+\begin{align*}
+    \sup_{\ell \in [L]} \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|^2_{\Sigma_{\cS}^{-1}} \leq C \; \frac{(d + \log(L/\delta))}{n}
+\end{align*}
+which implies we have with probability $1-\delta$, for some constant $C>0$
+\begin{align*}
+    \sup_{\ell \in [L]} \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|_{\bar{\Sigma}_{\cS}^{-1}} \leq C \; \sqrt{(d + \log(L/\delta))}
+\end{align*}
+\end{proof}
+% \subsection{error bound}
+% % \begin{align*}
+% %     \max_{i \in [N]} \sum_{j=1}^{M_i} \|P(\hat{\Theta};\x_{i,j}) - P(\Theta^*;\x_{i,j})\|_1
+% % \end{align*}
+
+% \begin{align*}
+%     \max_{i \in [N]} \sum_{j=1}^{M_i} \|\hat{\Theta}^\top \x_{i,j} - \Theta_*^\top \x_{i,j}\|_2^2 &
+%     \leq \max_{i \in [N]} \sum_{j=1}^{M_i} \sum_{\ell \in [L]} |(\hat{\theta}_{\ell} - \theta_{\ell}^{*})^{T} \x_{i,j}|^2\\
+%     &
+%     \leq \max_{i \in [N]} \sum_{j=1}^{M_i} \sum_{\ell \in [L]} \|\hat{\theta}_{\ell} - \theta_{\ell}^{*}\|_{\Sigma}^2 \|\x_{i,j}\|_{\Sigma^{-1}}^{2} \\
+%     & \leq \Big(\sum_{j=1}^{M_i} \sum_{\ell \in [L]} \|\hat{\theta}_{\ell} - \theta_{\ell}^{*}\|_{\Sigma}^2 \Big)\;\max_{i \in [N]} \sum_{j=1}^{M_i} \|\x_{i,j}\|_{\Sigma^{-1}}^{2}
+% \end{align*}
+
+% Using Taylor's expansion
+% \begin{align*}
+%     \cL_{\cS}(\Theta^*) + \langle \nabla \cL_{\cS}(\Theta_*), \hat{\Theta} - \Theta^* \rangle + \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle = \cL_{\cS}(\hat{\Theta})
+% \end{align*}
+% The Hessian is given by
+% \begin{align*}
+%     \nabla^2 \cL_{\cS}(\Theta) &= \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} (\text{diag}(\mathbf{p}_{i,j}) - \mathbf{p}_{i,j}\mathbf{p}_{i,j}^\top) \otimes (\x_{i,j}\x_{i,j}^\top)\\
+%     & \succeq \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \left( e^{-2\alpha} \bI_{L\times L} - e^{-4\alpha} \1\1^{\top} \right) \otimes (\x_{i,j}\x_{i,j}^\top)
+% \end{align*}
+% Now consider $\langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle$. We can express this as follows:7/
+% \begin{align*}
+%     \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle & = \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \sum_{k,k'} \left(\sqrt{\text{diag}(p_{i,j})}\Delta \Theta_{\cdot,k}\right)^\top\left(\sqrt{\text{diag}(p_{i,j})}\Delta \Theta_{\cdot,k'}\right) \left(\x_{i,j} \x_{i,j}^\top\right)_{k,k'} \\
+%     & \qquad - \langle \Delta\Theta_{\cdot,k}^{\top} p_{i,j}, \Delta\Theta_{\cdot,k'}^{\top} p_{i,j}\rangle (\x_{i,j} \x_{i,j}^{\top})_{k,k'}\\
+%     & = \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \Bigg( \text{Tr}\Big(\sqrt{\text{diag}(p_{i,j})}\Delta \Theta^\top (\x_{i,j} \x_{i,j}^\top) \sqrt{\text{diag}(p_{i,j})}\Delta \Theta \Big) \\
+%     & \qquad\qquad - \text{Tr}\Big(p_{i,j}^\top\; \Delta\Theta\; \x_{i,j}\x_{i,j}^{\top}\;\Delta\Theta\; p_{i,j}\Big) \Bigg)\\
+%     & = \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \text{Tr} \bigg( \x_{i,j}^\top \Delta\Theta \Big(\text{diag}(p_{i,j}) - p_{i,j}p_{i,j}^\top \Big) \Delta\Theta^\top \x_{i,j}  \bigg)\\
+%     & \geq \frac{1}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \text{Tr} \bigg( \x_{i,j}^\top \Delta\Theta \Big( e^{-2\alpha} \bI_{L\times L} - e^{-4\alpha} \1\1^{\top} \Big) \Delta\Theta^\top \x_{i,j}  \bigg)
+% \end{align*}
+% Now observe that $\Delta \Theta \1 = 0$ follows from Assumption~\ref{asmp:feature} and solution $\hat{\Theta}$. Therefore,
+% \begin{align*}
+%     \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle & \geq \frac{e^{-2\alpha}}{n} \sum_{i \in \cS} \sum_{j=1}^{M_i} \text{Tr} (\Delta\Theta^\top \x_{i,j}\x_{i,j}^\top \Delta\Theta )\\
+%     & = e^{-2\alpha} \text{Tr}(\Theta^\top \Sigma_{\cS} \Theta)\\
+%     & = e^{-2\alpha} \text{Tr}\Big(\Theta^\top \sqrt{\Sigma_{\cS}} \sqrt{\Sigma_{\cS}} \Theta\Big)\\
+%     & = e^{-2\alpha} \|\Sigma \Delta \Theta\|_{F}^2\\
+%     & \geq \frac{e^{-2\alpha}}{L}\bigg(\sum_{\ell} \|\Delta \theta_{\ell}\|_{\Sigma_{\cS}}\bigg)^2
+% \end{align*}
+% Now using the fact that $\cL_{\cS}(\hat{\Theta}) \leq \cL_{\cS}({\Theta}^*)$ we have
+% \begin{align*}
+%      \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle &\leq - \langle \nabla \cL_{\cS}(\Theta_*), \hat{\Theta} - \Theta^* \rangle \\
+%      &= - \sum_{\ell = 1}^{L}  \nabla_{\ell} \cL_{\cS}(\Theta_*)^\top \Delta\theta_{\ell} \\
+%      &\leq \sum_{\ell = 1}^{L}  \big\|\nabla_{\ell} \cL_{\cS}(\Theta_*)\big\|_{\Sigma_{\cS}^{-1}} \|\Delta\theta_{\ell}\|_{\Sigma_{\cS}}\\
+%      &\leq \sup_{\ell \in [L]} \big\|\nabla_{\ell} \cL_{\cS}(\Theta_*)\big\|_{\Sigma_{\cS}^{-1}} \sum_{\ell = 1}^{L} \|\Delta\theta_{\ell}\|_{\Sigma_{\cS}}
+% \end{align*}
+% Using Gradient Concentration, with probability $1-\delta$, for some constant $C>0$
+% \begin{align*}
+%     \langle \hat{\Theta} - \Theta^*, \nabla^2 \cL_{\cS}(\Theta), \hat{\Theta} - \Theta^* \rangle &\leq C \; \frac{(d + \log(L/\delta))}{n} \sum_{\ell = 1}^{L} \|\Delta\theta_{\ell}\|_{\Sigma_{\cS}}
+% \end{align*}
+% \begin{align}
+% - \sum_{\ell = 1}^{L}  \nabla_{\ell} \cL_{\cS}(\Theta_*)^\top \Delta\theta_{\ell}      
+% &=- \mathrm{Tr}(\nabla_\Theta \cL_{\cS}(\Theta^*)^\top \Delta \Theta) \\
+% &=- \mathrm{Tr}(\nabla_\Theta \cL_{\cS}(\Theta^*)^\top \Sigma_{\mathcal{S}}^{-1/2} \Sigma_{\mathcal{S}}^{1/2} \Delta \Theta) \\
+% &\leq \|\Sigma_{\mathcal{S}}^{-1/2} \nabla_\Theta \cL_{\cS}(\Theta^*) \|_F \|\Sigma_{\mathcal{S}}^{1/2} \Delta \Theta\|_F
+% \end{align}
+
+
+% \subsection{Gradient Concentration}
+% Recall that the gradient is given by
+% \begin{align*}
+%         \nabla \cL_{\cS}(\Theta)
+%         &= \frac{1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]} \vec\Big(\x_{i,j} \otimes \big(p(y_{i,j}| \x_{i,j};\Theta) - \1(y_{i,j})\big) \Big).
+% \end{align*}
+% Therefore
+% \begin{align*}
+%     \nabla_{\ell} \cL_{\cS}(\Theta)
+%         &= \frac{1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]} \x_{i,j}  \big(p(y_{i,j} = \ell| \x_{i,j};\Theta) - \I(y_{i,j} = \ell)\big).
+% \end{align*}
+% Define $X \in \R^{n M_i \times d}$ as the matrix whose rows are $\x_{i,j}, i \in \cS, j \in [M_i]$, and $V^{\ell}$ be the $n M_i$ dimensional vector whose entries are $p(y_{i,j} = \ell| \x_{i,j};\Theta) - \I(y_{i,j} = \ell)$, i.e.,
+% \begin{align*}
+%     V^{\ell}_{ij} = \frac{\exp(\Theta_{\ell}^\top \x_{i,j})}{\sum_{\ell' = 1}^{L}\exp(\Theta_{\ell'}^\top \x_{i,j})} - \I(y_{i,j} = \ell).
+% \end{align*}
+% Note that $\E [V^{\ell}] = 0$ \rdcomment{need to show this explicitly} $\big|V^{\ell}_{ij}\big| \leq 2$, which implies $V$ is 4 sub-Gaussian. Therefore
+% \begin{align*}
+%     \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|^2_{\Sigma_{\cS}^{-1}} = \frac{1}{n^2} (V^{\ell})^{\top} X \Sigma_{\cS} X^\top V^{\ell} \leq \frac{1}{n} \|V^{\ell}\|^2_2
+% \end{align*}
+% Using Bernstein's inequality, with probability $1-\delta,$ for some constant $C>0$
+% \begin{align*}
+%     \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|^2_{\Sigma_{\cS}^{-1}} \leq C \; \frac{(d + \log(1/\delta))}{n}
+% \end{align*}
+% Taking a union bound over all $\ell \in [L]$ we have with probability $1-\delta$
+% \begin{align*}
+%     \sup_{\ell \in [L]} \big\|\nabla_{\ell} \cL_{\cS}(\Theta) \big\|^2_{\Sigma_{\cS}^{-1}} \leq C \; \frac{(d + \log(L/\delta))}{n}
+% \end{align*}
+
+
+% \iffalse
+
+% Assumption 
+% \begin{align}
+% \sum_{j} x_{i,j}^\top \Sigma^{-1}_t x_{i,j} \leq \sum_{j} x_{I_t,j}^\top \Sigma^{-1}_t x_{I_t,j} \; \forall i \in S_t
+% \end{align}
+
+% Different assumption that there exists $\Sigma^{*}_t = \sum_{i \in S^*_t} \sum_j x_{i,j} x_{i,j}^\top$ such $|S^*_t| = t$, $S_t \subseteq [N]$
+% \begin{align}
+% \sum_{j} x_{i,j}^\top (\Sigma^{*}_t)^{-1} x_{i,j} \leq \sum_{j} x_{I_t,j}^\top (\Sigma^{*}_t)^{-1} x_{I_t,j} \; \forall i \in S^*_t
+% \end{align}
+
+% \begin{align}
+% \log(\Sigma_t) \leq \log(\Sigma^{*}_t) \leq (1/c)\log(\Sigma_t)\,, c=1-1/e?
+% \end{align}
+
+% \fi

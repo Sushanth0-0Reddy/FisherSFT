@@ -1,0 +1,28 @@
+# Tiny run to verify L×σ pickle paths (synthetic.py + notebook loader).
+seed: 0
+d: 10
+num_tokens: 10
+num_tokens_list: [10]
+num_sentences: 500
+sigma_list: [1]
+sigma: 1
+geom_p_train: 0.5
+geom_p_val: 0.5
+runs: 1
+timing_log: false
+alloc_n: 500
+n_list:
+  start: 100
+  stop: 500
+  step: 200
+methods:
+  - Uniform
+  - OD
+kde:
+  B: 20
+  R: 5
+cluster:
+  n_clusters: 5
+  lambda: 0.1
+  random_state: 0
+output_path: "./results_L_sweep/_smoke_results_synthetic.pkl"

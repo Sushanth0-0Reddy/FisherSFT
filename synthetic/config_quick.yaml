@@ -1,0 +1,44 @@
+seed: 0
+
+# Data Parameters
+d: 10
+num_tokens: 20
+num_sentences: 3000     # Reduced from 10000
+sigma_list: [1, 2, 4, 8]
+sigma: 1
+
+geom_p_train: 0.5
+geom_p_val: 0.5
+
+# Experiment Parameters
+runs: 3                 # Reduced from 20
+alloc_n: 3000           # Must equal num_sentences for budgets up to N
+
+# Evaluation Points (Sample sizes to test)
+n_list:
+  segments:
+    - start: 200
+      stop: 1500
+      step: 200
+    - start: 1500
+      stop: 3001
+      step: 500
+
+methods:
+  - Uniform
+  - OD
+  - Sentence
+  # - Average
+  # - kde
+  # - Cluster
+
+kde:
+  B: 100
+  R: 20
+
+cluster:
+  n_clusters: 20
+  lambda: 0.1
+  random_state: 0
+
+output_path: "./results_X_sigma_sweep/results_synthetic_quick.pkl"

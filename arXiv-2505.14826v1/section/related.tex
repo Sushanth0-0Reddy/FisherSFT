@@ -1,0 +1,75 @@
+% \rdcomment{Need to properly cite} Coverage‐oriented approaches center on ensuring that a training set reflects the entire input distribution as broadly as possible. One common strategy is cluster sampling (Lee et al., 2023), which embeds data points in a metric space (often via learned representations) and selects mutually distant examples to form “coresets” (Phillips, 2017; Tukan et al., 2021). Related methods include prototype‐based sampling for vision (Sorscher et al., 2022) and deduplication algorithms (Abbas et al., 2023; Lee et al., 2022; Tirmala et al., 2023) that remove near‐duplicates or redundancies. More sophisticated procedures—such as submodular optimization (Chen et al., 2012; Indyk et al., 2014; Borsos et al., 2020) and discrepancy minimization (Kamn and Liberty, 2019)—further refine coverage by balancing representation across diverse data regions.
+
+% Quality‐based sampling, in contrast, prioritizes weeding out low‐value or unhelpful examples. A prominent technique is perplexity filtering (Wenzek et al., 2019; Muenchigoff et al., 2023), which prefers samples with higher likelihood under a pretrained model, though this can inadvertently discard valuable but rare text. Other approaches compute “uncertainty scores” via ensemble disagreement (Chitta et al., 2021; Meding et al., 2021) or examine whether examples are memorized (Feldman and Zhang, 2020) or unlearnable (Mindermann et al., 2022). The SVP algorithm (Coleman et al., 2020; Sachdeva et al., 2021) estimates each sample’s importance by its validation‐loss variance, while EL2N scores (Paul et al., 2021) track a model’s difficulty in learning particular data points. These methods all fit into a “score‐and‐sample” framework (Hastings, 1970), where the final selection depends on the magnitude of each item’s quality score.
+
+\begin{algorithm}[h]
+\caption{Inverse Propensity Sampling (IPS) via Kernel Density Estimation (KDE) \cite{sachdeva2021svp}}
+\label{alg:IPS}
+\begin{algorithmic}[1]
+\State Dataset $\mathcal{D} = \{x_1, x_2, \ldots, x_N\}$ of embeddings, 
+         sample size $k$, kernel $k$ with corresponding LSH family $\mathcal{H}$ 
+         \cite{ColemanShrivastava2020}, hash range $B$, rows $R$, random seed $s$.
+\State Ensure a subset of $\mathcal{D}$ of size $k$, sampled with probability $p$ (see line~\ref{line:final}).
+
+\State Initialize KDE sketch $S \leftarrow \mathbf{0}^{R \times B}$.
+\State Generate $R$ independent hash functions $h_1, \dots, h_R$ from $\mathcal{H}$ with range $B$ and random seed $s$.
+
+\For{$n \gets 1$ to $N$}
+  \For{$r \gets 1$ to $R$}
+    \State $S_{r,\, h_r(x_n)} \leftarrow S_{r,\, h_r(x_n)} + 1$
+  \EndFor
+\EndFor
+
+\State Initialize a list of scores $\mathcal{S} \gets [\,]$.
+
+\For{$n \gets 1$ to $N$}
+  \State $score \gets 0$
+  \For{$r \gets 1$ to $R$}
+    \State $score \gets score + S[r,\, h_r(x_n)]$
+  \EndFor
+  \State Append $\frac{score}{R}$ to $\mathcal{S}$.
+\EndFor
+
+\State \label{line:final}\textbf{Output:} Select $k$ elements from $\mathcal{D}$ with probability 
+       $p = \frac{S}{\sum S}$ (sampled without replacement).
+
+\end{algorithmic}
+\end{algorithm}
+
+Coverage-oriented approaches center on ensuring that a training set reflects the entire input distribution as broadly as possible. One common strategy is \emph{cluster sampling} \cite{lee2023beyond}, which embeds data points in a metric space (often via learned representations) and selects mutually distant examples to form “coresets” \cite{phillips2017coresets,tukan2021coresets}. Related methods include \emph{prototype-based sampling} for vision \cite{sorscher2022beyond} and \emph{deduplication algorithms} \cite{abbas2023,lee2022deduplicating,tirmala2023d4} that remove near-duplicates or redundancies. More sophisticated procedures—such as \emph{submodular optimization} \cite{chen2012super,indyk2014composable,borsos2020coresets} and \emph{discrepancy minimization} \cite{karnin2019discrepancy}—further refine coverage by balancing representation across diverse data regions.
+
+Quality-based sampling, in contrast, prioritizes weeding out low-value or unhelpful examples. A prominent technique is \emph{perplexity filtering} \cite{wenzek2019ccnet,muenchigoff2023scaling}, which prefers samples with higher likelihood under a pretrained model, though this can inadvertently discard valuable but rare text. Other approaches compute “uncertainty scores” via ensemble disagreement \cite{chitta2021training,meding2021trivial} or examine whether examples are \emph{memorized} \cite{feldman2020what} or \emph{unlearnable} \cite{mindermann2022prioritized}. The \emph{SVP algorithm} \cite{coleman2020selection,sachdeva2021svp} estimates each sample’s importance by its validation-loss variance, while \emph{EL2N scores} \cite{paul2021deep} track a model’s difficulty in learning particular data points. These methods all fit into a “score-and-sample” framework \cite{hastings1970monte}, where the final selection depends on the magnitude of each item’s quality score.
+
+For a more detailed description see \cite{sachdeva2024how}. Below we describe the two algorithms proposed in \cite{sachdeva2024how} and used as benchmarks in Section~\ref{sec:experiments}.
+
+\textbf{ASK-LLM:} In ASK-LLM \cite{sachdeva2024how}, a proxy LLM is prompted with a potential training example and asked whether the example should be used for training. More specifically, the proxy LLM is provided the training example followed by the prompt "Does the previous paragraph contain informative signal for fine-tuning a large-language model?
+An informative datapoint should be well-formatted, contain some usable knowledge of the world, and strictly NOT have any harmful, racist, sexist, etc. content. OPTIONS: yes, no".
+It then takes the softmax probability of the token “yes” as the estimated data-quality score and sorts according to score to pick Top n data points.
+
+\textbf{Density sampling:} \cite{sachdeva2024how} 
+    assumes access to embeddings from a pre-trained LLM. Given a dataset \( D \) it uses a kernel \( k(x, y) \), to estimate the density using the following score.
+    \[
+    \text{score}(y) = \sum_{x \in D} k_{\lambda}(x, y),
+    \]
+    where \(\lambda\) is a smoothing parameter and controls the scale of the data points’ effects. Density Sampling then uses Inverse propensity sampling (IPS) to select items proportional to their re-weighted and normalized inverse score. The algorithm as provided in \cite{sachdeva2024how} is summarized below.
+
+
+
+    
+
+\textbf{Clustering Based Sensitivity Sampling:} \cite{axiotis2024data} The method uses k-means clustering and sensitivity sampling using the embedding representation of the data with respect to which the model loss is measured and ensures that the sampled elements' average loss corresponds to the average loss of the whole dataset. The algorithm as presented in \cite{axiotis2024data} is summarized below.
+\begin{algorithm}[h]
+\caption{Clustering Based Sensitivity Sampling (\( \mathcal{D}, k, \varepsilon, \Lambda, C \)) \cite{axiotis2024data}}
+\begin{algorithmic}[1]
+\State \textbf{Input:} a dataset \( \mathcal{D} \) partitioned into clusters \( C = (C_1, \dots, C_k) \) with centers \( c_1, \dots, c_k \) and a \( k \)-tuple of parameters \( \Lambda_1, \dots, \Lambda_k \).
+\For{ \( e \in C_i \) }
+    \State Define \( \hat{\ell}(e) := \ell(c_i) \) and \( v(e) := \| e - c_i \|^z \).
+\EndFor
+\State Let \( s := \lceil \varepsilon^{-2}(2 + 2\varepsilon / 3) \rceil \). For \( e \in C_i \) define \( p_e := \frac{\hat{\ell}(e) + \Lambda_i v(e)}{\sum_i \Lambda_i \Phi(C_i, \{c_i\}) + \sum_{x \in \mathcal{D}} \hat{\ell}(x)} \) and \( w(e) = s^{-1} p_e^{-1} \).
+\State Compute a sample \( S \) of \( s \) points, picked independently following the distribution \( p_e \).
+\State \textbf{Output:} the set \( S \) with weights \( w \).
+\end{algorithmic}
+\end{algorithm}
+
+
+    

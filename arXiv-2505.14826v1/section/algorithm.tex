@@ -1,0 +1,135 @@
+The \emph{Fisher information matrix} \cite{fisher22mathematical} corresponds to the Hessian of the negative log likelihood with respect to $\Theta$ and is given by
+\begin{align}
+  \nabla^2 \cL_\cS(\Theta)
+  = -\frac{1}{n}\sum_{i \in S} \sum_{j = 1}^{M_i}
+  \nabla^2 \log p(y_{i, j} \mid \x_{i, j}; \Theta)\,.
+  \label{eq:hessian}
+\end{align}
+The Hessian $\nabla^2 \cL_\cS(\Theta)$ can be used to derive the covariance matrix of the MLE of $\cL_\cS(\Theta)$. Therefore, it can be used for both uncertainty quantification and information gathering. Specifically, a high-probability confidence interval on model parameters $\Theta_*$ can be typically derived using $\nabla^2 \cL_\cS(\Theta_*)$ \citep{abbasi-yadkori11improved,lattimore19bandit}. In this work, we optimize $\nabla^2 \cL_\cS(\Theta_*)$ by maximizing all of its eigenvalues with respect to $\cS$, which can be tractably approached as $\log\det(\nabla^2 \cL_\cS(\Theta_*))$ maximization.
+
+This problem is hard for three reasons. First, $\nabla^2 \cL_{\cS}(\Theta_*)$ is a $d L \times d L$ times matrix. Therefore, for practical values of $d \approx 1000$ and $L > 100\,000$, it is computationally costly to optimize it. Second, the exact maximization is impossible because $\Theta_*$ is unknown. To address these two challenges, we derive a lower bound on $\log\det(\nabla^2 \cL_{\cS}(\Theta))$ that only involves $d \times d$ matrices and is $\Theta$-independent. We present the lower bound in the following lemma.
+
+\begin{algorithm}[t!]
+  \caption{Greedy Optimal Design \\ for Autoregressive Models.}
+  \label{alg:Greedy-OD}
+  \begin{algorithmic}[1]
+    \State \textbf{Input:} Sentences $\{\x_i = (\x_{i, j})_{j = 1}^{N_i}\}_{i = 1}^{N}$
+    \State Design matrix $V \gets I_d$
+    \State Selected sentences $\cS \gets \emptyset$
+    \For{$t = 1, \ldots, n$}
+      \State $\displaystyle
+      k \gets \argmax_{i \in [N] \setminus \cS} \,
+      \log\det\left(V + \sum_{j = 1}^{M_i} \x_{i, j} \x_{i, j}^\top\right)$
+      \State $\cS \gets \cS + \{k\}$
+      \State $\displaystyle
+      V \gets V + \sum_{j = 1}^{M_k} \x_{k, j} \x_{k, j}^\top$
+    \EndFor
+    \State \textbf{Output:} $\cS$
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{lemma}
+Consider the loss function described in \eqref{eq:loglik_subset}. Then the Hessian of the loss is given by
+\begin{align*}
+  \nabla^2 \cL_{\cS}(\Theta) &= \frac{1}{n} \sum_{i \in \cS} \sum_{j = 1}^{M_i} \Big[\mathbf{diag}(p(y_{i,j}| \x_{i,j};\Theta)) \\
+  & - p(y_{i,j}| \x_{i,j};\Theta)p(y_{i,j}| \x_{i,j};\Theta)^\top \Big] \otimes \x_{i,j}\x_{i,j}^\top,
+\end{align*} 
+where $\otimes$ is the tensor product. Moreover, if
+\begin{align*}
+  \mathbf{diag}(p(y_{i,j}| \x_{i,j};\Theta)) - p(y_{i,j}| \x_{i,j};\Theta)p(y_{i,j}| \x_{i,j};\Theta)^\top \!\! \succeq \! \gamma
+\end{align*}
+holds for some $\gamma > 0$, then
+\begin{align*}
+  \log\det (\nabla^2\cL_{\cS}(\Theta)) \geq d\log\det \Big(\frac{\gamma}{n} \sum_{i \in S} \sum_{j = 1}^{M_i} \x_{i,j}\x_{i,j}^\top\Big)\,.
+\end{align*}
+\label{lemma:log-det-lower-bound}
+\end{lemma}
+\begin{proof}
+The lemma is proved in \cref{sec:log-det-lower-bound proof}.
+\end{proof}
+
+Therefore, instead of maximizing $\log\det(\nabla^2 \cL_{\cS}(\Theta))$, we can maximize $\log \det(\sum_{i \in \cS} \sum_{j = 1}^{M_i} \x_{i,j} \x_{i,j}^\top)$. The last challenge is that we have a combinatorial optimization problem, choose a subset of $n$ sentences out of $N$. Since $\log\det$ is a monotone submodular function, we solve this problem greedily \citep{nemhauser78approximation}.
+
+
+\subsection{Greedy Optimal Design}
+
+Our greedy algorithm is presented in \cref{alg:Greedy-OD}. We refer to the optimized Hessian as a \emph{design matrix}, because the matrix is used to design the set of chosen sentences. The design matrix is initialized at $V = I_d$ (line 2) and the subset of selected sentences is initialized at $\cS = \emptyset$ (line 3). In each step $t \in [n]$, the algorithm selects the sentence, from the remaining sentences $[N] \setminus \cS$, that maximizes $\log\det$ of the design matrix of the previously chosen sentences (line 5). This sentence has the highest information gain. Intuitively, it contains the most diverse embeddings $\x_{i,j}^\top$ since $\log\det(V)$ can be viewed as the logarithm of the volume of an ellipsoid represented by $V$, and this is maximized when the lengths of all its axes increase equally. After the sentence is chosen, it is added to the current subset of sentences $\cS$ (line 6) and $\sum_{j=1}^{M_i} \x_{k,j} \x_{k,j}^\top$ is added to the design matrix $V$ (line 7).
+
+Note that \cref{alg:Greedy-OD} selects one sentence at a time and each such iteration involves computing $\log\det$ of all remaining sentences (line 5). Such an implementation is clearly impractical. In \cref{sec:fast greedy}, we present a computationally faster algorithm that takes advantage of the submodularity of $\log \det$ and parallelism to produce the same subset of sentences as in \cref{alg:Greedy-OD}.
+
+We are concerned with two variants of \cref{alg:Greedy-OD} in this work. In \cref{sec:proof}, we analyze it in the idealized setting where the pre-logit layer of the LLM is treated as a fixed feature vector. After \cref{alg:Greedy-OD} collects $n$ samples, we use maximum likelihood estimation to compute the estimated model parameters
+\begin{align}
+  \hat{\Theta}
+  = \argmin_{\Theta} \cL_\cS(\Theta)\,,
+  \label{eq:theta_hat}
+\end{align} 
+where $\cL_{\cS}(\Theta)$ is defined in \eqref{eq:loglik_subset}. We argue that $\hat{\Theta}$ approaches $\Theta_*$ as the sample size $n$ increases.
+
+When applied to LLMs, \cref{alg:Greedy-OD} collects $n$ sentences that are used to fine-tune an actual LLM. The embedding of the $j$-th token in sentence $i$ is the output of the pre-logit layer of the LLM, denoted by $\x_{i, j}$.
+
+
+\subsection{Fast Greedy Optimal Design}
+\label{sec:fast greedy}
+% Fast implementation of \cref{alg:Greedy-OD}
+\begin{algorithm}[t!]
+  \caption{\FisherSFT: Fast Implementation of Algorithm~\ref{alg:Greedy-OD}}
+  \label{alg:Greedy-OD-fast}
+  \begin{algorithmic}[1]
+    \State \textbf{Input:} Sentences $\{\x_i = (\x_{i, j})_{j = 1}^{N_i}\}_{i = 1}^{N}$, batch size $B$
+    \State Design matrix $V \gets I_d$
+    \State Selected sentences $\cS \gets \emptyset$
+    \State Cached information gains $g \gets \infty_N$
+    \For{$t = 1, \ldots, n$}
+      \State $g_{\max} \gets 0$
+      \For{$b = 1, \ldots, N / B$}
+        \State $\cB \gets \{(b - 1) B + 1, \dots, b B\}$
+        \ForAll{$i \in \cB$}
+          \If{$g_i > g_{\max}$}
+            \State $\displaystyle
+            g_i \gets \log\det\left(V +
+            \sum_{j = 1}^{M_i} \x_{i, j} \x_{i, j}^\top\right) -$
+            \Statex $\hspace{1.16in} \log\det(V)$
+          \EndIf
+        \EndFor
+        \State $g_{\max} \gets \max \, \{g_i\}_{i \in \cB} + \{g_{\max}\}$
+      \EndFor
+      \State $k \gets \argmax_{i \in [N] \setminus \cS} g_i$
+      \State $\cS \gets \cS + \{k\}$
+      \State $\displaystyle
+      V \gets V + \sum_{j = 1}^{M_k} \x_{k, j} \x_{k, j}^\top$
+    \EndFor
+    \State \textbf{Output:} $\cS$
+  \end{algorithmic}
+\end{algorithm}
+
+Now we present a more computationally-efficient variant of \cref{alg:Greedy-OD} that exploits the submodularity of $\log\det$ and parallelism (\cref{alg:Greedy-OD-fast}). Simply put, we implement line 5 in \cref{alg:Greedy-OD} more efficiently, which is correspond to line 13 in \cref{alg:Greedy-OD-fast}.
+
+The key idea is to cache information gains, where $g_i$ is the cached information gain for sentence $i \in [N]$. The gains are initialized as $g_i \gets \infty$ (line 4), updated in line 11, and we act greedily with respect to them in line 13. If the gains were always updated, note that line 13 is equivalent to line 5 in \cref{alg:Greedy-OD}, because the matrix $V$ is a constant in step $t$.
+
+The key insight to efficient updates is that $\log\det$ is monotone and submodular. Therefore, the gains cannot increase as $V$ is updated and thus do not have to be recomputed when they are smaller than the highest tracked gain $g_{\max}$ at any step $t \in [n]$. We exploit this in line 10 and update $g_{\max}$ in line 12. Finally, we update $g_i$ in batches of size $B$ (line 9). This can be done in parallel and results in an additional $O(B)$ speedup. We use this implementation in our experiments and refer to it as \FisherSFT.
+
+
+\subsection{Proof of \cref{lemma:log-det-lower-bound}}
+\label{sec:log-det-lower-bound proof}
+
+    In Section~\ref{sec:grad_Hessian} \cref{prop:grad_hessian} we show that
+    \begin{align*}
+    \nabla^2 \cL_{\cS}(\Theta) &= \frac{1}{n} \sum_{i \in \cS} \sum_{j = 1}^{M_i} \Big(\mathbf{diag}(p(y_{i,j}| \x_{i,j};\Theta)) \\
+    & - p(y_{i,j}| \x_{i,j};\Theta)p(y_{i,j}| \x_{i,j};\Theta)^\top \Big) \otimes \x_{i,j}\x_{i,j}^\top
+\end{align*}
+Now suppose for some $\gamma > 0$, $\mathbf{diag}(p(y_{i,j}| \x_{i,j};\Theta)) - p(y_{i,j}| \x_{i,j};\Theta)p(y_{i,j}| \x_{i,j};\Theta)^\top \!\succeq \!\gamma$. Then 
+\begin{align*}
+    \nabla^2 \cL_{\cS}(\Theta) &\succeq \frac{1}{n} \sum_{i \in \cS} \sum_{j = 1}^{M_i} \gamma I_L \otimes \x_{i,j}\x_{i,j}^\top
+\end{align*}
+where $I_{L}$ is the $L$ dimensional identity matrix. Therefore we have
+    $$\det(\nabla^2\cL_{\cS}(\Theta)) \geq  \det \Big(I_{L} \otimes \frac{\gamma}{n} \sum_{i \in S} \sum_{j = 1}^{M_i} \x_{i,j}\x_{i,j}^\top\Big)$$
+    Now using the fact that for $A \in \R^{p\times p}$ and $B \in \R^{q\times q}$, $\det(A \otimes B) = \det(A)^p \det(B)^q$ (See Proposition 7.1.11. in \cite{bernstein2009matrix}) we have
+    \begin{align*}
+        \det (\nabla^2\cL_{\cS}(\Theta)) &\geq \det(I_L)^L\det \Big(\frac{\gamma}{n} \sum_{i \in S} \sum_{j = 1}^{M_i} \x_{i,j}\x_{i,j}^\top\Big)^d \\
+        &\geq  \det \Big(\frac{\gamma}{n} \sum_{i \in S} \sum_{j = 1}^{M_i} \x_{i,j}\x_{i,j}^\top\Big)^d
+    \end{align*} 
+    Finally
+    \begin{align*}
+        \log \det (\nabla^2\cL_{\cS}(\Theta)) \geq d \log \det \Big(\frac{\gamma}{n} \sum_{i \in S} \sum_{j = 1}^{M_i} \x_{i,j}\x_{i,j}^\top\Big),
+    \end{align*}
+    completes the proof.

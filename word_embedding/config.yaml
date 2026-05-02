@@ -2,21 +2,24 @@
 seed: 0
 
 d: 10
-num_tokens: 10
+num_tokens: 20
 num_sentences: 20000
-sigma: 0.5
+# Z = projected word2vec; X = sigma * Z. One .pkl per sigma. Omit sigma_list to use `sigma` only.
+sigma_list: [1, 2, 4, 8]
+sigma: 1
 
-geom_p_train: 0.8
+geom_p_train: 0.5
 
 geom_p_val: 0.5
 
 runs: 10
 
-alloc_n: 5000
+# Must be >= num_sentences (N) for greedy order over the full pool and full-N train CE.
+alloc_n: 20000
 
 n_list:
-  start: 1000  
-  stop: 2000  
+  start: 1000
+  stop: 2000
   step: 200
 
 methods:
@@ -37,4 +40,4 @@ cluster:
   lambda: 0.1
   random_state: 0
 
-output_path: "./results/results_word_10.pkl"
+output_path: "./results_X_sigma_sweep/results_word_10.pkl"

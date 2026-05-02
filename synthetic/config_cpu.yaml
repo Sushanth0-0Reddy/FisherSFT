@@ -1,0 +1,33 @@
+alloc_n: 5000
+cluster:
+  lambda: 0.1
+  n_clusters: 20
+  random_state: 0
+d: 10
+geom_p_train: 0.5
+geom_p_val: 0.5
+kde:
+  B: 100
+  R: 20
+methods:
+- Uniform
+- OD
+- Sentence
+- Average
+- kde
+- Cluster
+n_list:
+  segments:
+    - start: 100
+      stop: 2000
+      step: 200
+    - start: 2000
+      stop: 5001
+      step: 500
+num_sentences: 5000
+num_tokens: 20
+output_path: ./results_X_sigma_sweep/results_synthetic.pkl
+runs: 50
+seed: 0
+sigma_list: [1, 2, 4, 8]
+sigma: 1

@@ -1,0 +1,48 @@
+# GPU wrapper config (same fields as synthetic/config.yaml; paths may differ).
+
+seed: 0
+
+d: 10
+num_tokens: 20
+num_sentences: 10000
+sigma_list: [1, 2, 4, 8]
+sigma: 1
+
+geom_p_train: 0.5
+geom_p_val: 0.5
+
+runs: 50
+alloc_n: 10000
+
+n_list:
+  segments:
+    - start: 100
+      stop: 2000
+      step: 100
+    - start: 2000
+      stop: 10001
+      step: 1000
+
+methods:
+  - Uniform
+  - OD
+  - Sentence
+  - Average
+  - kde
+  - Cluster
+
+kde:
+  B: 100
+  R: 20
+
+cluster:
+  n_clusters: 20
+  lambda: 0.1
+  random_state: 0
+
+gpu:
+  enabled: true
+  device: auto   # auto | cuda | mps | cpu
+  dtype: float32 # float32 | float64
+
+output_path: "./results_X_sigma_sweep/results_synthetic_gpu.pkl"

@@ -1,0 +1,25 @@
+seed: 0
+d: 10
+num_tokens: 40
+num_sentences: 10000
+sigma: 0.5
+geom_p_train: 0.5
+geom_p_val: 0.5
+runs: 5
+alloc_n: 10000
+n_list:
+  start: 200
+  stop: 1000
+  step: 200
+methods:
+- Uniform
+- OD
+- Sentence
+kde:
+  B: 100
+  R: 20
+cluster:
+  n_clusters: 20
+  lambda: 0.1
+  random_state: 0
+output_path: ./results/sweeps/synthetic/L_40.pkl

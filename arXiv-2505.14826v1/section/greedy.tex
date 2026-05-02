@@ -1,0 +1,138 @@
+\section{Greedy Log-Determinant Maximization}
+\label{sec:greedy logdet maximization}
+
+We derive an upper bound on $\normw{\phi_i}{\Sigma_n^{-1}}$, where $\phi_i \in \realset^d$ is a feature vector and $\Sigma_n \in \realset^{d \times d}$ is a design matrix obtained by greedy log-determinant maximization. The result can be summarized as follows. Let $\cD = \set{\phi_i}_{i = 1}^N$ be a dataset of $N$ feature vectors $\phi_i$ such that $\normw{\phi_i}{2} \leq 1$. Let $I_t \in [N]$ be the index of the $t$-th chosen feature vector and $\cS_t = \set{I_\ell}_{\ell = 1}^t$ be the first $t$ chosen feature vectors. Let
+\begin{align*}
+  \Sigma_t
+  = \sigma_0^{-2} I_d + \sum_{i \in \cS_t} \phi_i \phi_i\T\,,
+\end{align*}
+where $\sigma_0 > 0$ is a constant that guarantees that $\Sigma_0$ is well defined. The $t$-th feature vector is chosen as
+\begin{align}
+  I_t
+  = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+  \log\det(\Sigma_{t - 1} + \phi_i \phi_i\T)\,.
+  \label{eq:greedy logdet maximization}
+\end{align}
+{\color{red} Standard error is not sub-modular} Then, under appropriate assumptions,
+\begin{align*}
+  \max_{i \in [N]} \normw{\phi_i}{\Sigma_n^{-1}}^2
+  = \max_{i \in [N]} \phi_i\T \Sigma_n^{-1} \phi_i
+  = \tilde{O}(\kappa d / n)\,,
+\end{align*}
+where $\kappa \geq 1$ characterizes the diversity of dataset $\cD$. We start with the following observation.
+
+\begin{lemma}
+\label{lem:variance monotonicity} For any $i \in [N]$ and $t \in [n]$,
+\begin{align*}
+  \phi_i\T \Sigma_t^{-1} \phi_i
+  \leq \phi_i\T \Sigma_{t - 1}^{-1} \phi_i\,.
+\end{align*}
+\end{lemma}
+\begin{proof}
+The proof follows from the Sherman–Morrison formula. Specifically, since
+\begin{align*}
+  \Sigma_t^{-1}
+  = \Sigma_{t - 1}^{-1} -
+  \frac{\Sigma_{t - 1}^{-1} \phi_i \phi_i\T \Sigma_{t - 1}^{-1}}
+  {1 + \phi_i\T \Sigma_{t - 1}^{-1} \phi_i}
+  \preceq \Sigma_{t - 1}^{-1}\,,
+\end{align*}
+we get $v\T \Sigma_t^{-1} v \leq v\T \Sigma_{t - 1}^{-1} v$ for any vector $v \in \realset^d$. This concludes the proof.
+\end{proof}
+
+\noindent \cref{lem:variance monotonicity} implies that
+\begin{align*}
+  \phi_i\T \Sigma_n^{-1} \phi_i
+  \leq \frac{1}{n} \sum_{t = 1}^n \phi_i\T \Sigma_{t - 1}^{-1} \phi_i
+\end{align*}
+holds for any $i \in [N]$. This allows us to attribute the quality of the solution to individual greedy steps in \eqref{eq:greedy logdet maximization}. The next step is to relate $\phi_i\T \Sigma_{t - 1}^{-1} \phi_i$ to $\phi_{I_t}\T \Sigma_{t - 1}^{-1} \phi_{I_t}$. The key observation is that
+\begin{align*}
+  I_t
+  & = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+  \log\det(\Sigma_{t - 1} + \phi_i \phi_i\T)
+  = \argmax_{i \in [N] \setminus \cS_{t - 1}} \log\det(I_d +
+  \Sigma_{t - 1}^{- \frac{1}{2}} \phi_i \phi_i\T \Sigma_{t - 1}^{- \frac{1}{2}}) \\
+  & = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+  \log(1 + \phi_i\T \Sigma_{t - 1}^{-1} \phi_i)
+  = \argmax_{i \in [N] \setminus \cS_{t - 1}}
+  \phi_i\T \Sigma_{t - 1}^{-1} \phi_i\,.
+\end{align*}
+The second equality holds because $\Sigma_{t - 1}$ is fixed when $I_t$ is selected. The last equality holds because the logarithm is a monotone function. It follows that $I_t$ is the index of the feature vector with the maximum variance.
+
+If the scope of the maximization was $i \in [N]$, the inequality $\phi_i\T \Sigma_{t - 1}^{-1} \phi_i \leq \phi_{I_t}\T \Sigma_{t - 1}^{-1} \phi_{I_t}$ would hold for any $i \in [N]$. Since the scope is $i \in [N] \setminus \cS_{t - 1}$, we make the following assumption, which equates to $\cD$ being sufficiently diverse.
+
+\begin{assumption}
+\label{ass:diverse feature vectors} There exists a constant $\kappa \geq 1$ such that
+\begin{align*}
+  \phi_i\T \Sigma_{t - 1}^{-1} \phi_i
+  \leq \kappa \phi_{I_t}\T \Sigma_{t - 1}^{-1} \phi_{I_t}
+\end{align*}
+holds for any $i \in [N]$ and $t \in [n]$.
+\end{assumption}
+
+\noindent We also use the following logarithmic transformation.
+
+\begin{lemma}
+\label{lem:logarithmic transformation} For any $i \in [N]$ and $t \in [n]$,
+\begin{align*}
+  \phi_i\T \Sigma_{t - 1}^{-1} \phi_i
+  \leq \frac{\sigma_0^2}{\log(1 + \sigma_0^2)}
+  \log(1 + \phi_i\T \Sigma_{t - 1}^{-1} \phi_i)\,.
+\end{align*}
+\end{lemma}
+\begin{proof}
+We start with an upper bound on $\phi_i\T \Sigma_{t - 1}^{-1} \phi_i$. By Weyl's inequalities, we have
+\begin{align*}
+  \lambda_1(\Sigma_{t - 1}^{-1})
+  = \lambda_d^{-1}(\Sigma_{t - 1})
+  \leq \lambda_d^{-1}(\sigma_0^{-2} I_d)
+  = \sigma_0^2\,.
+\end{align*}
+Therefore, under the assumption that $\normw{\phi_i}{2} \leq 1$, we have $\phi_i\T \Sigma_{t - 1}^{-1} \phi_i \leq \sigma_0^2$. Now note that for any $x \in [0, u]$,
+\begin{align*}
+  x
+  = \frac{x}{\log(1 + x)} \log(1 + x)
+  \leq \left(\max_{x \in [0, u]} \frac{x}{\log(1 + x)}\right) \log(1 + x)
+  = \frac{u}{\log(1 + u)} \log(1 + x)\,.
+\end{align*}
+Finally, we set $x = \phi_i\T \Sigma_{t - 1}^{-1} \phi_i$ and $u = \sigma_0^2$, and get our claim.
+\end{proof}
+
+\noindent Now we apply \cref{ass:diverse feature vectors} and \cref{lem:logarithmic transformation}, use the telescoping property of the sum, and get
+\begin{align*}
+  \sum_{t = 1}^n \phi_i\T \Sigma_{t - 1}^{-1} \phi_i
+  & \leq \kappa \sum_{t = 1}^n \phi_{I_t}\T \Sigma_{t - 1}^{-1} \phi_{I_t}
+  \leq \frac{\sigma_0^2 \kappa}{\log(1 + \sigma_0^2)} \sum_{t = 1}^n
+  \log(1 + \phi_{I_t}\T \Sigma_{t - 1}^{-1} \phi_{I_t}) \\
+  & = \frac{\sigma_0^2 \kappa}{\log(1 + \sigma_0^2)} \sum_{t = 1}^n
+  \log\det(I_d + \Sigma_{t - 1}^{- \frac{1}{2}} \phi_{I_t} \phi_{I_t}\T
+  \Sigma_{t - 1}^{- \frac{1}{2}}) \\
+  & = \frac{\sigma_0^2 \kappa}{\log(1 + \sigma_0^2)} \sum_{t = 1}^n
+  \log\det(\Sigma_{t - 1} + \phi_{I_t} \phi_{I_t}\T) - \log\det(\Sigma_{t - 1}) \\
+  & = \frac{\sigma_0^2 \kappa}{\log(1 + \sigma_0^2)}
+  \sum_{t = 1}^n \log\det(\Sigma_t) - \log\det(\Sigma_{t - 1}) \\
+  & = \frac{\sigma_0^2 \kappa}{\log(1 + \sigma_0^2)}
+  (\log\det(\Sigma_n) - \log\det(\Sigma_0)) \\
+  & = \frac{\sigma_0^2 \kappa}{\log(1 + \sigma_0^2)}
+  \log\det(\Sigma_0^{- \frac{1}{2}} \Sigma_n \Sigma_0^{- \frac{1}{2}})\,.
+\end{align*}
+Furthermore,
+\begin{align*}
+  \log\det(\Sigma_0^{- \frac{1}{2}} \Sigma_n \Sigma_0^{- \frac{1}{2}})
+  & \leq d \log\left(\frac{1}{d}
+  \trace(\Sigma_0^{- \frac{1}{2}} \Sigma_n \Sigma_0^{- \frac{1}{2}})\right)
+  = d \log\left(1 + \frac{1}{d} \sum_{t = 1}^n
+  \trace(\Sigma_0^{- \frac{1}{2}} \phi_{I_t} \phi_{I_t}\T
+  \Sigma_0^{- \frac{1}{2}})\right) \\
+  & = d \log\left(1 + \frac{1}{d} \sum_{t = 1}^n
+  \phi_{I_t}\T \Sigma_0^{-1} \phi_{I_t}\right)
+  \leq d \log\left(1 + \frac{\sigma_0^2 n}{d}\right)\,.
+\end{align*}
+Finally, we combine all claims and get
+\begin{align*}
+  \max_{i \in [N]} \phi_i\T \Sigma_n^{-1} \phi_i
+  \leq \frac{\kappa}{n} \sum_{t = 1}^n \phi_{I_t}\T \Sigma_{t - 1}^{-1} \phi_{I_t}
+  \leq \frac{\sigma_0^2 \log\left(1 + \frac{\sigma_0^2 n}{d}\right)}
+  {\log(1 + \sigma_0^2)} \frac{\kappa d}{n}\,.
+\end{align*}
+This concludes the proof.

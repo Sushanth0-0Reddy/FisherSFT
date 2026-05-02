@@ -1,0 +1,45 @@
+# Fast preset for iteration / debugging (not paper numbers).
+# Tuned for shorter wall time: smaller N, fewer runs, fewer methods, coarser n_list,
+# and a smaller validation pool for test CE (see validation_num_sentences).
+
+seed: 0
+
+d: 10
+num_tokens: 20
+num_sentences: 2000
+sigma_list: [1, 2, 4, 8]
+sigma: 1
+
+geom_p_train: 0.5
+geom_p_val: 0.5
+
+runs: 5
+alloc_n: 2000
+
+# Fewer held-out sequences for test CE (same draw reused across budgets & methods per run).
+validation_num_sentences: 500
+
+n_list:
+  segments:
+    - start: 100
+      stop: 1000
+      step: 200
+    - start: 1000
+      stop: 2001
+      step: 500
+
+methods:
+  - Uniform
+  - OD
+  - Sentence
+
+kde:
+  B: 100
+  R: 20
+
+cluster:
+  n_clusters: 20
+  lambda: 0.1
+  random_state: 0
+
+output_path: "./results_X_sigma_sweep/results_synthetic_fast.pkl"

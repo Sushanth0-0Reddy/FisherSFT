@@ -1,26 +1,36 @@
-# Defaults match your original hardcoded values exactly, plus seed.
+# Synthetic experiment (Section 5.1): budgets, runs, and metrics — see synthetic_plots.ipynb.
 
 seed: 0
 
 d: 10
 num_tokens: 20
 num_sentences: 10000
-sigma: 0.5
+# X sample scale: each run X = sigma * randn(L,d) / sqrt(d). One .pkl per sigma (see synthetic.py output_path_for_sigma).
+# Omit sigma_list to run a single sigma from `sigma` below.
+sigma_list: [1, 2, 4, 8]
+sigma: 1
 
 # Sentence length: np.random.geometric(p) + 1
 geom_p_train: 0.5
 geom_p_val: 0.5
 
-runs: 20
+runs: 10
 
-# Exactly your hardcoded n = 2000
-alloc_n: 2000
+# Set true to print per-run, per-method wall times (allocation vs log_data, lr fit, full-pool rows, test rows).
+timing_log: false
+
+# Greedy allocation length; must be >= max training budget. Default in code is num_sentences (N).
+alloc_n: 10000
 
 n_list:
-  # Defaults reproduce: np.arange(num_sentences // 100, 2 * num_sentences // 10 + 100, 100)
-  start: 100   # num_sentences // 100 for num_sentences=10000
-  stop: 2100   # 2 * num_sentences // 10 + 100
-  step: 100
+  # Fine grid for small n_val; larger step toward N to save compute.
+  segments:
+    - start: 100
+      stop: 2000
+      step: 100
+    - start: 2000
+      stop: 10001
+      step: 1000
 
 # Default order matches your original loop
 methods:
@@ -40,4 +50,4 @@ cluster:
   lambda: 0.1
   random_state: 0
 
-output_path: "./results/results_synthetic.pkl"
+output_path: "./results_X_sigma_sweep/results_synthetic.pkl"

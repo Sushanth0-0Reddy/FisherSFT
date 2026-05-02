@@ -1,0 +1,272 @@
+\begin{thebibliography}{50}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abbas et~al.(2023)Abbas, Tirmala, Simig, Ganguli, and Morcos]{abbas2023}
+Abbas, A., Tirmala, K., Simig, D., Ganguli, S., and Morcos, A.~S.
+\newblock Semdedup: Data-efficient learning at web-scale through semantic deduplication.
+\newblock \emph{arXiv preprint arXiv:2303.09540}, 2023.
+
+\bibitem[Abbasi-Yadkori et~al.(2011)Abbasi-Yadkori, Pal, and Szepesvari]{abbasi-yadkori11improved}
+Abbasi-Yadkori, Y., Pal, D., and Szepesvari, C.
+\newblock Improved algorithms for linear stochastic bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems 24}, pp.\  2312--2320, 2011.
+
+\bibitem[Axiotis et~al.(2024)Axiotis, Cohen-Addad, Henzinger, Jerome, Mirrokni, Saulpic, Woodruff, and Wunder]{axiotis2024data}
+Axiotis, K., Cohen-Addad, V., Henzinger, M., Jerome, S., Mirrokni, V., Saulpic, D., Woodruff, D.~P., and Wunder, M.
+\newblock Data-efficient learning via clustering-based sensitivity sampling: Foundation models and beyond.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}. PMLR, 2024.
+
+\bibitem[Bernstein(2009)]{bernstein2009matrix}
+Bernstein, D.~S.
+\newblock \emph{Matrix Mathematics: Theory, Facts, and Formulas with Application to Linear Systems Theory}.
+\newblock Princeton University Press, Princeton, NJ, 2nd edition, 2009.
+\newblock ISBN 978-0691118028.
+
+\bibitem[Bishop(2006)]{bishop06pattern}
+Bishop, C.
+\newblock \emph{Pattern Recognition and Machine Learning}.
+\newblock Springer, New York, NY, 2006.
+
+\bibitem[Bommasani et~al.(2021)]{bommasani21opportunities}
+Bommasani, R. et~al.
+\newblock On the opportunities and risks of foundation models.
+\newblock \emph{CoRR}, abs/2108.07258, 2021.
+\newblock URL \url{https://arxiv.org/abs/2108.07258}.
+
+\bibitem[Borsos et~al.(2020)Borsos, Mutny, and Krause]{borsos2020coresets}
+Borsos, Z., Mutny, M., and Krause, A.
+\newblock Coresets via bilevel optimization for continual learning and streaming.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~33, pp.\  14879--14890, 2020.
+
+\bibitem[Brown et~al.(2020)]{brown20language}
+Brown, T. et~al.
+\newblock Language models are few-shot learners.
+\newblock In \emph{Advances in Neural Information Processing Systems 33}, 2020.
+
+\bibitem[Chen et~al.(2012)Chen, Welling, and Smola]{chen2012super}
+Chen, Y., Welling, M., and Smola, A.
+\newblock Super-samples from kernel herding.
+\newblock \emph{arXiv preprint arXiv:1203.3472}, 2012.
+
+\bibitem[Chitta et~al.(2021)Chitta, {\'A}lvarez, Haussmann, and Fardet]{chitta2021training}
+Chitta, K., {\'A}lvarez, J.~M., Haussmann, E., and Fardet, E.
+\newblock Training data subset search with ensemble active learning.
+\newblock \emph{IEEE Transactions on Intelligent Transportation Systems}, 23\penalty0 (9):\penalty0 14741--14752, 2021.
+
+\bibitem[Coleman \& Shrivastava(2020)Coleman and Shrivastava]{ColemanShrivastava2020}
+Coleman, B. and Shrivastava, A.
+\newblock Sub-linear race sketches for approximate kernel density estimation on streaming data.
+\newblock In \emph{Proceedings of The Web Conference 2020}, WWW '20, pp.\  1739–1749, New York, NY, USA, 2020. Association for Computing Machinery.
+\newblock ISBN 9781450370233.
+\newblock \doi{10.1145/3366423.3380244}.
+\newblock URL \url{https://doi.org/10.1145/3366423.3380244}.
+
+\bibitem[Coleman et~al.(2020)Coleman, Yeh, Mussmann, Mirzasoleiman, Bailis, Liang, Leskovec, and Zaharia]{coleman2020selection}
+Coleman, C., Yeh, C., Mussmann, S., Mirzasoleiman, B., Bailis, P., Liang, P., Leskovec, J., and Zaharia, M.
+\newblock Selection via proxy: Efficient data selection for deep learning.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Das et~al.(2024)Das, Chakraborty, Pacchiano, and Chowdhury]{das24active}
+Das, N., Chakraborty, S., Pacchiano, A., and Chowdhury, S.~R.
+\newblock Active preference optimization for sample efficient {RLHF}.
+\newblock \emph{CoRR}, abs/2402.10500, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.10500}.
+
+\bibitem[Feldman \& Zhang(2020)Feldman and Zhang]{feldman2020what}
+Feldman, V. and Zhang, C.
+\newblock What neural networks memorize and why: discovering the long tail via influence estimation.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~33, pp.\  2881--2891, 2020.
+
+\bibitem[Fisher(1922)]{fisher22mathematical}
+Fisher, R.
+\newblock On the mathematical foundations of theoretical statistics.
+\newblock \emph{Philosophical Transactions of the Royal Society of London: Series A}, 222:\penalty0 309--368, 1922.
+
+\bibitem[Hajek et~al.(2014)Hajek, Oh, and Xu]{hajek}
+Hajek, B., Oh, S., and Xu, J.
+\newblock Minimax-optimal inference from partial rankings.
+\newblock \emph{arXiv preprint arXiv:1406.5638}, 2014.
+\newblock URL \url{https://arxiv.org/abs/1406.5638}.
+
+\bibitem[Hastings(1970)]{hastings1970monte}
+Hastings, W.~K.
+\newblock Monte carlo sampling methods using markov chains and their applications.
+\newblock \emph{Biometrika}, 57\penalty0 (1):\penalty0 97--109, 1970.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen]{hu22lora}
+Hu, E., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and Chen, W.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{Proceedings of the 10th International Conference on Learning Representations}, 2022.
+
+\bibitem[Indyk et~al.(2014)Indyk, Mahabadi, Mahdian, and Mirrokni]{indyk2014composable}
+Indyk, P., Mahabadi, S., Mahdian, M., and Mirrokni, V.~S.
+\newblock Composable core-sets for diversity and coverage maximization.
+\newblock In \emph{Proceedings of the 33rd ACM SIGMOD-SIGACT-SIGART symposium on Principles of database systems}, pp.\  100--108, 2014.
+
+\bibitem[Karnin \& Liberty(2019)Karnin and Liberty]{karnin2019discrepancy}
+Karnin, Z. and Liberty, E.
+\newblock Discrepancy, coreset, and sketches in machine learning.
+\newblock In \emph{Conference on Learning Theory}, pp.\  1975--1993. PMLR, 2019.
+
+\bibitem[Karpathy(2015)]{shakespeare}
+Karpathy, A.
+\newblock char-rnn.
+\newblock \url{https://github.com/karpathy/char-rnn}, 2015.
+
+\bibitem[Lattimore \& Szepesvari(2019)Lattimore and Szepesvari]{lattimore19bandit}
+Lattimore, T. and Szepesvari, C.
+\newblock \emph{Bandit Algorithms}.
+\newblock Cambridge University Press, 2019.
+
+\bibitem[Lee et~al.(2023)Lee, Miranda, and Koyejo]{lee2023beyond}
+Lee, A., Miranda, B., and Koyejo, S.
+\newblock Beyond scale: The diversity coefficient as a data quality metric demonstrates llms are pre-trained on formally diverse data.
+\newblock \emph{arXiv preprint arXiv:2306.13840}, 2023.
+
+\bibitem[Lee et~al.(2022)Lee, Ippolito, Nystrom, Zhang, Eck, Callison-Burch, and Carlini]{lee2022deduplicating}
+Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., and Carlini, N.
+\newblock Deduplicating training data makes language models better.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pp.\  8424--8445, 2022.
+
+\bibitem[Liu et~al.(2024)Liu, Shi, and Sun]{liu24dual}
+Liu, P., Shi, C., and Sun, W.~W.
+\newblock Dual active learning for reinforcement learning from human feedback.
+\newblock \emph{CoRR}, abs/2410.02504, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.02504}.
+
+\bibitem[Mangrulkar et~al.(2022)Mangrulkar, Gugger, Debut, Belkada, Paul, and Bossan]{peft}
+Mangrulkar, S., Gugger, S., Debut, L., Belkada, Y., Paul, S., and Bossan, B.
+\newblock Peft: State-of-the-art parameter-efficient fine-tuning methods.
+\newblock \url{https://github.com/huggingface/peft}, 2022.
+
+\bibitem[Meding et~al.(2021)Meding, Buschtoff, Geirhos, and Wichmann]{meding2021trivial}
+Meding, R., Buschtoff, L. M.~S., Geirhos, R., and Wichmann, F.~A.
+\newblock Trivial or impossible--dichotomous data difficulty makes model differences (on imagenet and beyond).
+\newblock \emph{arXiv preprint arXiv:2110.05922}, 2021.
+
+\bibitem[Mikolov et~al.(2013)Mikolov, Chen, Corrado, and Dean]{Mikolov2013EfficientEO}
+Mikolov, T., Chen, K., Corrado, G.~S., and Dean, J.
+\newblock Efficient estimation of word representations in vector space.
+\newblock In \emph{International Conference on Learning Representations}, 2013.
+\newblock URL \url{https://api.semanticscholar.org/CorpusID:5959482}.
+
+\bibitem[Mindermann et~al.(2022)Mindermann, Brauner, Razzak, Sharma, Kirsch, Xu, H{\"o}ltgen, Gomez, Morisot, Farquhar, et~al.]{mindermann2022prioritized}
+Mindermann, S., Brauner, J., Razzak, M., Sharma, M., Kirsch, A., Xu, W., H{\"o}ltgen, B., Gomez, A., Morisot, A., Farquhar, S., et~al.
+\newblock Prioritized training on points that are learnable, worth learning, and not yet learnt.
+\newblock In \emph{International Conference on Machine Learning}, pp.\  15630--15649. PMLR, 2022.
+
+\bibitem[Muenchigoff et~al.(2023)Muenchigoff, Rush, Barak, Scao, Piktus, Tazi, Pyysalo, Wolf, and Raffel]{muenchigoff2023scaling}
+Muenchigoff, M., Rush, A.~M., Barak, B., Scao, T.~L., Piktus, T., Tazi, N., Pyysalo, S., Wolf, T., and Raffel, C.
+\newblock Scaling data-constrained language models.
+\newblock \emph{arXiv preprint arXiv:2305.10623}, 2023.
+
+\bibitem[Mukherjee et~al.(2024)Mukherjee, Lalitha, Kalantari, Deshmukh, Liu, Ma, and Kveton]{mukherjee24optimal}
+Mukherjee, S., Lalitha, A., Kalantari, K., Deshmukh, A., Liu, G., Ma, Y., and Kveton, B.
+\newblock Optimal design for human preference elicitation.
+\newblock In \emph{Advances in Neural Information Processing Systems 37}, 2024.
+
+\bibitem[Nemhauser et~al.(1978)Nemhauser, Wolsey, and Fisher]{nemhauser78approximation}
+Nemhauser, G.~L., Wolsey, L.~A., and Fisher, M.~L.
+\newblock An analysis of approximations for maximizing submodular set functions - {I}.
+\newblock \emph{Mathematical Programming}, 14\penalty0 (1):\penalty0 265--294, 1978.
+
+\bibitem[Ouyang et~al.(2022)Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin, Zhang, Agarwal, Slama, Ray, Schulman, Hilton, Kelton, Miller, Simens, Askell, Welinder, Christiano, Leike, and Lowe]{ouyang22training}
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., and Lowe, R.
+\newblock Training language models to follow instructions with human feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems 35}, 2022.
+
+\bibitem[Paul et~al.(2021)Paul, Ganguli, and Dziugaite]{paul2021deep}
+Paul, M., Ganguli, S., and Dziugaite, G.~K.
+\newblock Deep learning on a data diet: Finding important examples early in training.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~34, pp.\  2960--2971, 2021.
+
+\bibitem[Phillips(2017)]{phillips2017coresets}
+Phillips, J.~M.
+\newblock Coresets and sketches.
+\newblock In \emph{Handbook of discrete and computational geometry}, pp.\  1269--1288. Chapman and Hall/CRC, 2017.
+
+\bibitem[Pukelsheim(2006)]{Pukelsheim1993OptimalDO}
+Pukelsheim, F.
+\newblock \emph{Optimal Design of Experiments}, volume~50 of \emph{Classics in Applied Mathematics}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA, 2006.
+\newblock ISBN 0898716047.
+
+\bibitem[Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and Sutskever]{radford2019language}
+Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., and Sutskever, I.
+\newblock Language models are unsupervised multitask learners.
+\newblock OpenAI Technical Report, 2019.
+\newblock \url{https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}.
+
+\bibitem[Rafailov et~al.(2023)Rafailov, Sharma, Mitchell, Manning, Ermon, and Finn]{rafailov23direct}
+Rafailov, R., Sharma, A., Mitchell, E., Manning, C., Ermon, S., and Finn, C.
+\newblock Direct preference optimization: Your language model is secretly a reward model.
+\newblock In \emph{Advances in Neural Information Processing Systems 36}, 2023.
+
+\bibitem[Sachdeva et~al.(2021)Sachdeva, Wu, and McAuley]{sachdeva2021svp}
+Sachdeva, N., Wu, C.-J., and McAuley, J.
+\newblock {SVP}-{CF}: Selection via proxy for collaborative filtering data.
+\newblock \emph{arXiv preprint arXiv:2107.04984}, 2021.
+
+\bibitem[Sachdeva et~al.(2024)Sachdeva, Coleman, Kang, Ni, Hong, Chi, Caverlee, and Cheng]{sachdeva2024how}
+Sachdeva, N., Coleman, B., Kang, W.-C., Ni, J., Hong, L., Chi, E.~H., Caverlee, J., and Cheng, D.~Z.
+\newblock How to train data-efficient llms.
+\newblock \emph{arXiv preprint arXiv:2402.09668}, 2024.
+
+\bibitem[Scheid et~al.(2024)Scheid, Boursier, Durmus, Jordan, Menard, Moulines, and Valko]{scheid24optimal}
+Scheid, A., Boursier, E., Durmus, A., Jordan, M., Menard, P., Moulines, E., and Valko, M.
+\newblock Optimal design for reward modeling in {RLHF}.
+\newblock \emph{CoRR}, abs/2410.17055, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.17055}.
+
+\bibitem[Sorscher et~al.(2022)Sorscher, Geirhos, Shekhar, Ganguli, and Morcos]{sorscher2022beyond}
+Sorscher, B., Geirhos, R., Shekhar, S., Ganguli, S., and Morcos, A.~S.
+\newblock Beyond neural scaling laws: beating power law scaling via data pruning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~35, pp.\  19523--19536, 2022.
+
+\bibitem[Stufken \& Yang(2012)Stufken and Yang]{stufken12optimal}
+Stufken, J. and Yang, M.
+\newblock Optimal designs for generalized linear models.
+\newblock In \emph{Design and Analysis of Experiments}, pp.\  137--164. John Wiley \& Sons, 2012.
+
+\bibitem[Thekumparampil et~al.(2024)Thekumparampil, Hiranandani, Kalantari, Sabach, and Kveton]{thekumparampil24comparing}
+Thekumparampil, K., Hiranandani, G., Kalantari, K., Sabach, S., and Kveton, B.
+\newblock Comparing few to rank many: Active human preference learning using randomized {Frank-Wolfe}.
+\newblock \emph{CoRR}, abs/2412.19396, 2024.
+\newblock URL \url{https://arxiv.org/abs/2412.19396}.
+
+\bibitem[Tirmala et~al.(2023)Tirmala, Simig, Aghajanyan, and Morcos]{tirmala2023d4}
+Tirmala, K., Simig, D., Aghajanyan, A., and Morcos, A.~S.
+\newblock {D4}: Improving lm pre-training via document de-duplication and diversification.
+\newblock \emph{arXiv preprint arXiv:2308.12284}, 2023.
+
+\bibitem[Tukan et~al.(2021)Tukan, Baykal, Feldman, and Rus]{tukan2021coresets}
+Tukan, M., Baykal, C., Feldman, D., and Rus, D.
+\newblock On coresets for support vector machines.
+\newblock \emph{Theoretical Computer Science}, 890:\penalty0 171--191, 2021.
+
+\bibitem[Wei et~al.(2022)Wei, Bosma, Zhao, Guu, Yu, Lester, Du, Dai, and Le]{wei22finetuned}
+Wei, J., Bosma, M., Zhao, V., Guu, K., Yu, A.~W., Lester, B., Du, N., Dai, A., and Le, Q.
+\newblock Finetuned language models are zero-shot learners.
+\newblock In \emph{Proceedings of the 10th International Conference on Learning Representations}, 2022.
+
+\bibitem[Wenzek et~al.(2019)Wenzek, Lachaux, Conneau, Chaudhary, Guzm{\'a}n, Joulin, and Grave]{wenzek2019ccnet}
+Wenzek, G., Lachaux, M.-A., Conneau, A., Chaudhary, V., Guzm{\'a}n, F., Joulin, A., and Grave, E.
+\newblock Ccnet: Extracting high quality monolingual datasets from web crawl data.
+\newblock \emph{arXiv preprint arXiv:1911.00359}, 2019.
+
+\bibitem[Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac, Rault, Louf, Funtowicz, Davison, Shleifer, von Platen, Ma, Jernite, Plu, Xu, Scao, Gugger, Drame, Lhoest, and Rush]{wolf2020huggingfacestransformersstateoftheartnatural}
+Wolf, T., Debut, L., Sanh, V., Chaumond, J., Delangue, C., Moi, A., Cistac, P., Rault, T., Louf, R., Funtowicz, M., Davison, J., Shleifer, S., von Platen, P., Ma, C., Jernite, Y., Plu, J., Xu, C., Scao, T.~L., Gugger, S., Drame, M., Lhoest, Q., and Rush, A.~M.
+\newblock Huggingface's transformers: State-of-the-art natural language processing, 2020.
+\newblock URL \url{https://arxiv.org/abs/1910.03771}.
+
+\bibitem[Zhu et~al.(2023)Zhu, Jiao, and Jordan]{zhu23principled}
+Zhu, B., Jiao, J., and Jordan, M.
+\newblock Principled reinforcement learning with human feedback from pairwise or {$K$}-wise comparisons.
+\newblock \emph{CoRR}, abs/2301.11270, 2023.
+\newblock URL \url{https://arxiv.org/abs/2301.11270}.
+
+\end{thebibliography}

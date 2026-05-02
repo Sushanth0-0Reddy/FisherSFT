@@ -86,7 +86,7 @@ From repo root:
 cd synthetic
 python synthetic.py --config config.yaml
 ```
-Writes `results/results_synthetic.pkl`.
+Writes **one pickle per σ** under your YAML `output_path` directory, named like `…_sigma_1.pkl`, `…_sigma_2.pkl`, … (see `sigma_list`). Synthetic uses **X = σ·ε / √d** each run.
 
 #### Word embeddings
 
@@ -94,6 +94,6 @@ From repo root:
 ```bash
 python word_embedding/word_embedding.py --config word_embedding/config.yaml
 ```
-Downloads GoogleNews word2vec via gensim; can be large/slow. Writes `results/results_word_10.pkl`.
+Downloads GoogleNews word2vec via gensim; can be large/slow. Writes **one pickle per σ** (same naming rule as synthetic); embeddings **X = σ·Z** with projected word2vec **Z** (see YAML `sigma_list` and `output_path`).
 
 

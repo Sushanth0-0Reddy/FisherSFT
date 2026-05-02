@@ -1,0 +1,273 @@
+%%%%%%%% ICML 2025 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+\newcommand{\normw}[2]{\|#1\|_{#2}}
+\newcommand{\realset}{\mathbb{R}}
+\newcommand{\T}{^\top}
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+\usepackage{algorithm}
+% \usepackage{algorithmicx}
+\usepackage[noend]{algpseudocode}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{bbm}
+\usepackage{bm}
+\usepackage{color}
+\usepackage{dirtytalk}
+\usepackage{dsfont}
+\usepackage{enumerate}
+% \usepackage{graphicx}
+\usepackage{listings}
+\usepackage{mathtools}
+\usepackage{natbib}
+\usepackage{subfigure}
+\usepackage{xspace}
+% \usepackage{graphicx}  % Required to insert images
+\usepackage{float}     % For the [H] specifier
+\usepackage{amsmath,amsthm}
+\usepackage{thmtools, thm-restate} % key packages
+\usepackage[dvipsnames]{xcolor}
+\usepackage[bookmarks=false]{hyperref}
+\hypersetup{
+%   pdftex,
+  pdffitwindow=true,
+  pdfstartview={FitH},
+  pdfnewwindow=true,
+  colorlinks,
+  linktocpage=true,
+  urlcolor=Green,
+  linkcolor=Green,
+  citecolor=Green
+}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\usepackage[]{color-edits}
+% \usepackage[suppress]{color-edits}
+\addauthor{as}{blue}
+\addauthor{rd}{purple}
+
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2025} with \usepackage[nohyperref]{icml2025} above.
+\usepackage{hyperref}
+
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+% \usepackage{icml2025}
+
+% If accepted, instead use the following line for the camera-ready submission:
+\usepackage[accepted]{icml2025}
+
+% For theorems and such
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{xspace}
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+%%%%Enabled comments
+\newcommand{\todob}[2][]{\todo[color=red!20,size=\tiny,#1]{B: #2}} % Brano's comments
+\newcommand{\todobin}[2][]{\todo[color=red!20,size=\tiny,inline,#1]{B: #2}} % Brano's comments
+\newcommand{\todok}[2][]{\todo[color=blue!20, size=\tiny,#1]{KT: #2}} % Kiran's comments
+\newcommand{\todokin}[2][]{\todo[color=blue!20,size=\tiny,inline,#1]{KT: #2}} 
+
+% %%%Disabled comments
+% \newcommand{\todob}[2][]{} % Brano's comments
+% \newcommand{\todobin}[2][]{} % Brano's comments
+% \newcommand{\todok}[2][]{} % Kiran's comments
+% \newcommand{\todokin}[2][]{} 
+
+% \newcommand{\specialcell}[2][c]{%
+% \begin{tabular}[#1]{@{}c@{}}#2\end{tabular}}
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+% \icmltitlerunning{Optimal Design for Auto Regressive Models}
+% \icmltitlerunning{Optimal Design for Large Language Model Finetuning}
+% \icmltitlerunning{Autoregressive Optimal Design for Language Models}
+% \icmltitlerunning{Sample-Efficient Supervised Fine-Tuning using Optimal Design}
+\icmltitlerunning{FisherSFT: Data-Efficient Supervised Fine-Tuning of Language Models Using Information Gain}
+\input{notation}
+\begin{document}
+
+\twocolumn[
+% \icmltitle{Optimal Design for Auto Regressive Models}
+% \icmltitle{Optimal Design for Large Language Model Finetuning}
+% \icmltitle{Autoregressive Optimal Design for Language Models}
+% \icmltitle{Sample-Efficient Supervised Fine-Tuning using Optimal Design}
+\icmltitle{FisherSFT: Data-Efficient Supervised Fine-Tuning of Language Models Using Information Gain}
+
+
+% It is OKAY to include author information, even for blind
+% submissions: the style file will automatically remove it for you
+% unless you've provided the [accepted] option to the icml2025
+% package.
+
+% List of affiliations: The first argument should be a (short)
+% identifier you will use later to specify author affiliations
+% Academic affiliations should list Department, University, City, Region, Country
+% Industry affiliations should list Company, City, Region, Country
+
+% You can specify symbols, otherwise they are numbered in order.
+% Ideally, you should not use this facility. Affiliations will be numbered
+% in order of appearance and this is the preferred way.
+\icmlsetsymbol{equal}{*}
+% \author{Rohan Deb  \thanks{Work done while interning at Amazon.} \\
+% University of Illinois, Urbana-Champaign\\
+% \texttt{rd22@cs.illinois.edu} \\
+% \And
+% Kiran Thekumparampil, Kousha Kalantari\\
+% Amazon \\
+% \texttt{\{kkt,kkalant\}@amazon.com} \\
+% \AND
+% Gaurush Hiranandani \\
+% Typeface \\
+% \texttt{gaurush@typeface.ai}
+% \And
+% Shoham Sabach\\
+% Amazon and Technion \\
+% \texttt{ssabach@technion.ac.il}
+% \And
+% Branislav Kveton\\
+% Adobe Research \\
+% \texttt{kveton@adobe.com}
+% }
+\begin{icmlauthorlist}
+\icmlauthor{Rohan Deb}{uiuc}
+\icmlauthor{Kiran Thekumparampil}{amazon}
+\icmlauthor{Kousha Kalantari}{amazon}
+\icmlauthor{Gaurush Hiranandani}{typeface}
+\icmlauthor{Shoham Sabach}{amazon,technion}
+\icmlauthor{Branislav Kveton}{adobe}
+\end{icmlauthorlist}
+
+\icmlaffiliation{uiuc}{University of Illinois, Urbana-Champaign \emph{(Work done while interning at Amazon)}}
+\icmlaffiliation{amazon}{Amazon}
+\icmlaffiliation{typeface}{Typeface}
+\icmlaffiliation{technion}{Technion}
+\icmlaffiliation{adobe}{Adobe Research}
+
+\icmlcorrespondingauthor{Rohan Deb}{rd22@illinois.edu}
+% \icmlcorrespondingauthor{Firstname2 Lastname2}{first2.last2@www.uk}
+
+% You may provide any keywords that you
+% find helpful for describing your paper; these are used to populate
+% the "keywords" metadata in the PDF but will not be shown in the document
+\icmlkeywords{Active Learning, Data Collection}
+
+\vskip 0.3in
+]
+
+% this must go after the closing bracket ] following \twocolumn[ ...
+
+% This command actually creates the footnote in the first column
+% listing the affiliations and the copyright notice.
+% The command takes one argument, which is text to display at the start of the footnote.
+% The \icmlEqualContribution command is standard text for equal contribution.
+% Remove it (just {}) if you do not need this facility.
+
+%\printAffiliationsAndNotice{}  % leave blank if no need to mention equal contribution
+% \printAffiliationsAndNotice{\icmlEqualContribution} % otherwise use the standard text.
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Supervised fine-tuning (SFT) is a standard approach to adapting large language models (LLMs) to new domains. In this work, we improve the statistical efficiency of SFT by selecting an informative subset of training examples. Specifically, for a fixed budget of training examples, which determines the computational cost of fine-tuning, we determine the most informative ones. The key idea in our method is to select examples that maximize information gain, measured by the Hessian of the log-likelihood of the LLM. We approximate it efficiently by linearizing the LLM at the last layer using multinomial logistic regression models. Our approach is computationally efficient, analyzable, and performs well empirically. We demonstrate this on several problems, and back our claims with both quantitative results and an LLM evaluation.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+\input{section/introduction}
+
+\section{Problem Formulation}
+\label{sec:prelim}
+\input{section/setting}
+
+\section{Algorithm}
+\label{sec:algo}
+\input{section/algorithm}
+
+\section{Error Bound}
+\label{sec:proof}
+\input{section/proof}
+
+\section{Experiments}
+\label{sec:experiments}
+\input{section/experiments}
+
+\section{Conclusions}
+\label{sec:conclusions}
+\input{section/conclusions}
+
+% \section*{Impact Statement}
+% This paper presents work whose goal is to advance the field of 
+% Machine Learning. There are many potential societal consequences 
+% of our work, none which we feel must be specifically highlighted here.
+
+\bibliographystyle{icml2025}
+\bibliography{refs,brano}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+\onecolumn
+% \section{You \emph{can} have an appendix here.}
+
+\onecolumn
+
+\section{Related Works}
+\label{sec:related}
+\input{section/related}
+
+\section{Gradient and Hessian of the Loss}
+\label{sec:app_grad}
+\input{section/app_grad}
+
+\section{Proof of Error Bound}
+\label{sec:app_proof}
+\input{section/app_proof}
+
+% \section{Experiments}
+% \label{app_exp}
+% \input{section/app_exp}
+
+
+
+\end{document}

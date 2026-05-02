@@ -1,0 +1,36 @@
+
+=== resume run start ===
+
+=== resume run start (fixed parser) ===
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_L_10.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [00:14<00:57, 14.49s/it]runs:  40%|████      | 2/5 [00:30<00:46, 15.43s/it]runs:  60%|██████    | 3/5 [00:44<00:29, 14.67s/it]runs:  80%|████████  | 4/5 [00:57<00:14, 14.24s/it]runs: 100%|██████████| 5/5 [01:11<00:00, 13.99s/it]runs: 100%|██████████| 5/5 [01:11<00:00, 14.30s/it]
+Saved results to ./results/sweeps/synthetic/L_10.pkl
+[done] L_10.pkl
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_L_20.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [00:13<00:55, 13.78s/it]runs:  40%|████      | 2/5 [00:27<00:41, 13.92s/it]runs:  60%|██████    | 3/5 [00:41<00:27, 13.93s/it]runs:  80%|████████  | 4/5 [00:55<00:13, 13.94s/it]runs: 100%|██████████| 5/5 [01:09<00:00, 13.96s/it]runs: 100%|██████████| 5/5 [01:09<00:00, 13.94s/it]
+Saved results to ./results/sweeps/synthetic/L_20.pkl
+[done] L_20.pkl
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_L_40.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [00:17<01:09, 17.49s/it]runs:  40%|████      | 2/5 [00:38<00:58, 19.66s/it]runs:  60%|██████    | 3/5 [00:55<00:36, 18.23s/it]runs:  80%|████████  | 4/5 [01:11<00:17, 17.39s/it]runs: 100%|██████████| 5/5 [01:27<00:00, 17.05s/it]runs: 100%|██████████| 5/5 [01:27<00:00, 17.55s/it]
+Saved results to ./results/sweeps/synthetic/L_40.pkl
+[done] L_40.pkl
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_N_10000.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [00:15<01:01, 15.50s/it]runs:  40%|████      | 2/5 [00:30<00:46, 15.38s/it]runs:  60%|██████    | 3/5 [00:46<00:31, 15.51s/it]runs:  80%|████████  | 4/5 [01:03<00:16, 16.19s/it]runs: 100%|██████████| 5/5 [01:20<00:00, 16.47s/it]runs: 100%|██████████| 5/5 [01:20<00:00, 16.13s/it]
+Saved results to ./results/sweeps/synthetic/N_10000.pkl
+[done] N_10000.pkl
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_N_3000.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [00:04<00:18,  4.69s/it]runs:  40%|████      | 2/5 [00:09<00:14,  4.80s/it]runs:  60%|██████    | 3/5 [00:14<00:09,  4.86s/it]runs:  80%|████████  | 4/5 [00:19<00:04,  4.89s/it]runs: 100%|██████████| 5/5 [00:24<00:00,  4.95s/it]runs: 100%|██████████| 5/5 [00:24<00:00,  4.90s/it]
+Saved results to ./results/sweeps/synthetic/N_3000.pkl
+[done] N_3000.pkl
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_N_30000.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [00:43<02:55, 43.99s/it]runs:  40%|████      | 2/5 [01:26<02:10, 43.41s/it]runs:  60%|██████    | 3/5 [02:12<01:29, 44.57s/it]runs:  80%|████████  | 4/5 [02:58<00:44, 44.88s/it]runs: 100%|██████████| 5/5 [03:44<00:00, 45.41s/it]runs: 100%|██████████| 5/5 [03:44<00:00, 44.93s/it]
+Saved results to ./results/sweeps/synthetic/N_30000.pkl
+[done] N_30000.pkl
+[skip] synthetic_dLN_d_10.yaml -> d_10.pkl exists
+[skip] synthetic_dLN_d_20.yaml -> d_20.pkl exists
+[run] /Users/sushanth/Github/FisherSFT/.venv/bin/python synthetic/synthetic.py --config /Users/sushanth/Github/FisherSFT/sweeps/synthetic/synthetic_dLN_d_40.yaml
+runs:   0%|          | 0/5 [00:00<?, ?it/s]runs:  20%|██        | 1/5 [02:28<09:54, 148.62s/it]runs:  40%|████      | 2/5 [05:03<07:36, 152.07s/it]runs:  60%|██████    | 3/5 [07:31<05:00, 150.34s/it]runs:  80%|████████  | 4/5 [09:59<02:29, 149.48s/it]runs: 100%|██████████| 5/5 [12:26<00:00, 148.49s/it]runs: 100%|██████████| 5/5 [12:26<00:00, 149.26s/it]
+Saved results to ./results/sweeps/synthetic/d_40.pkl
+[done] d_40.pkl
+[skip] synthetic_dLN_d_5.yaml -> d_5.pkl exists
+=== resume run complete ===

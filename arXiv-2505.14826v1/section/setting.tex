@@ -1,0 +1,35 @@
+We have a dataset of $N$ sentences indexed by $i \in [N]$. 
+A sentence $i$ consists of $M_i$ tokens indexed by $j \in [M_i]$. 
+Let $y_{i,j}$ be the $j$-th token in sentence $i$. 
+Each token $y_{i,j} \in [L]$ belongs to a vocabulary of size $L$. 
+We represent sentence $i$ by the sequence of its tokens,
+\[
+   y_i \;=\; (y_{i,1},\,y_{i,2},\,\dots,\,y_{i,M_i}),
+\]
+and denote the entire dataset by $\mathcal{D} = \{\,y_i\}_{i \in [N]}$. To model the evolution of each sentence token-by-token, we define a vector $\mathbf{x}_{i,j} \in \mathbb{R}^d$ that captures the relevant \emph{history} up to the $j$-th token in sentence $i$. In the simplest setting, $\mathbf{x}_{i,j}$ may be a word embedding of $y_{i, j - 1}$. In a large language model, $\mathbf{x}_{i,j}$ could be the output of the pre-logit layer that encodes contextual information about tokens $y_{i,1}, y_{i,2}, \dots, y_{i,j-1}$.
+
+\textbf{Objective: } Our objective is to select an $n$ sized subset $\cS \subset [N]$ of sentences from the dataset $\cD$ and subsequently fine-tune a model using this selected set $\cS$. For fine-tuning an LLM we use pre-logit layer embeddings of sentences to compute this subset $\cS$. 
+
+We denote the parameter matrix by $\Theta_* \in \mathbb{R}^{d \times L}$. Its $\ell$-th column $\theta^{*}_{\ell} \in \mathbb{R}^d$ corresponds 
+to the last-layer LLM parameters for token $\ell \in [L]$, i.e., $\Theta_* = (\theta^{*}_{\ell})_{\ell \in [L]}$. 
+Under a softmax model, the probability of observing token $\ell$ at 
+position $(i,j)$ is given by
+\begin{align}
+\label{eq:softmax}
+   p\bigl(\ell \,\big\vert\, \mathbf{x}_{i,j};\, \Theta_* \bigr)
+   \;=\;
+   \frac{\exp\!\Bigl(\theta^{*\top}_{\ell}\,\mathbf{x}_{i,j}\Bigr)}
+        {\sum\limits_{k=1}^{L} \exp\!\Bigl(\theta^{*\top}_{k}\,\mathbf{x}_{i,j}\Bigr)},
+\end{align} 
+Under such a softmax model, the goal of an autoregressive model is to learn an estimate of the unknown parameter matrix $\Theta_*$ by minimizing the negative log-likelihood
+\begin{align}
+\label{eq:loglik}
+    \cL(\Theta) = -\frac{1}{N}\sum_{i \in [N]} \sum_{j = 1}^{M_i} \log p(y_{i,j}|\x_{i,j};\Theta).
+\end{align}
+Our objective is to select an $n$ sized subset $\cS \subset [N]$ of sentences from the dataset $\cD$ and thereafter compute the \emph{maximum likelihood estimate (MLE)} of the parameter $\Theta_*$ on the subset $\cS$, i.e., 
+\begin{gather}
+    \min_{\Theta}\;\; \cL_{\cS}(\Theta),\nonumber \\
+    \text{where}\, \cL_{\cS}(\Theta) := -\frac{1}{n}\sum_{i \in \cS} \sum_{j = 1}^{M_i} \log p(y_{i, j} \mid \x_{i, j}; \Theta).
+  \label{eq:loglik_subset}
+\end{gather} 
+When applied to an LLM fine-tuning, we use the linearized model (with the pre-logit embeddings) only to select the subset $\cS$ and instead of computing an MLE estimate $\hat{\Theta}$, we train all the parameters of the network.

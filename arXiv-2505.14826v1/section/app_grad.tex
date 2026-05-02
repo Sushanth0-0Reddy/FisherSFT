@@ -1,0 +1,112 @@
+\label{sec:grad_Hessian}
+\begin{proposition}
+    Consider the Loss function as defined in \eqref{eq:loglik_subset} and suppose assumption \ref{asmp:feature} holds. Then the gradient and Hessian of $\cL_{\cS}$ are respectively given by 
+    \begin{align*}
+         \nabla \cL_{\cS}(\Theta) = \frac{1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]} \vec\Big(\x_{i,j} \otimes \big(p(y_{i,j} = \ell| \x_{i,j};\Theta) - \1(y_{i,j})\big)\Big) \\
+        \nabla^2 \cL_{\cS}(\Theta) = \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \Big(\mathbf{diag}(p(y_{i,j}| \x_{i,j};\Theta)) - p(y_{i,j}| \x_{i,j};\Theta)p(y_{i,j}| \x_{i,j};\Theta)^\top \Big) \otimes \x_{i,j}\x_{i,j}^\top
+    \end{align*}
+    \label{prop:grad_hessian}
+\end{proposition}
+
+\begin{proof}
+    Recall that the loss function is given by
+    \begin{align*}
+        \cL_{\cS}(\Theta) &= - \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \sum_{\ell \in [L]} \log P(y_{i,j} = \ell | \x_{i,j}, \Theta) \delta(y_{i,j} = \ell)\\
+        &= - \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \sum_{\ell \in [L]} \log \left(\frac{\exp\big((\Theta^T\x_{i,j})_{\ell}\big)}{\overset{L}{\underset{\ell' = 1}{\sum}}\exp\big((\Theta^T\x_{i,j})_{\ell'}\big)}\right) \delta(y_{i,j} = \ell).
+    \end{align*}
+
+%\end{proof}
+% We define $\tilde{\x}^{\ell}_{i,j} \in R^{dL}$ be the $d$ times $L$ dimensional vector with the $\ell$-th block of the vector set to $\x_{i,j}$ where $y_{i,j} = \ell$. Therefore we can re-write the loss function as:
+% \begin{align*}
+%     \cL_{\cS}(\Theta) &= - \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \sum_{\ell \in [L]} \log \left(\frac{\exp\big(\langle \tilde{\theta},\tilde{\x}^{\ell}_{i,j} \rangle\big)}{\overset{L}{\underset{\ell' = 1}{\sum}}\exp\big(\langle \tilde{\theta},\tilde{\x}^{\ell'}_{i,j} \rangle\big)}\right) \delta(y_{i,j} = \ell)
+% \end{align*}
+
+
+
+Now the loss can be re-written as 
+\begin{align*}
+\cL_{\cS}(\Theta) = \frac{-1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]}  \left[ \theta_{y_{i,j}}^T \x_{i,j} - \log \sum_{\ell=1}^{L} \exp (\theta_{\ell}^T \x_n) \right]
+\end{align*}
+Now note that 
+\begin{align*}
+\frac{\partial}{\partial \theta_{\ell}} \theta_{y_{i,j}}^T \x_{i,j} = \delta(y_{i,j} = \ell) \x_{i,j}
+\end{align*}
+and that,
+\begin{align*}
+\frac{\partial}{\partial \theta_{\ell}} \log \sum_{{\ell'}=1}^{L} \exp (\theta_{{\ell}'}^T \x_{i,j}) &= \frac{\sum_{\ell'=1}^{L} \exp (\theta_{\ell'}^T \x_{i,j}) \times \delta(y_{i,j} = \ell) \x_{i,j}}{\sum_{k=1}^{L} \exp (\theta_{k}^T \x_{i,j})}\\
+&= \sum_{{\ell'}=1}^{L} p(y_{i,j} = \ell'| \x_{i,j};\Theta) \delta(y_{i,j} = \ell) \x_{i,j}\\
+&= p(y_{i,j} = \ell| \x_{i,j};\Theta) \x_{i,j}
+\end{align*}
+Combining both we get
+\begin{align*}
+    \frac{\partial}{\partial \theta_{\ell}}\cL_{\cS}(\Theta) = \frac{-1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]}\Big(\delta(y_{i,j} = \ell) - p(y_{i,j} = \ell| \x_{i,j};\Theta)\Big) \x_{i,j}
+\end{align*}
+Therefore the gradient of the loss $\cL_{\cS}(\Theta)$ with respect to ${\Theta}$ is given by
+\begin{align}
+\label{eq:gradient_equation}
+    \nabla \cL_{\cS}(\Theta) = \frac{-1}{n}\sum_{i \in \cS} \sum_{j \in [M_i]} \vec\Big(\x_{i,j} \otimes \big(\1(y_{i,j}) - p(y_{i,j} = \ell| \x_{i,j};\Theta)\big)  \Big)
+\end{align}
+where $\1(y_{i,j}) \in \R^L$ is a one-hot vector with the $y_{i,j}$-th entry as 1 and $\otimes$ is the Kronecker product.
+
+Next we compute the Hessian. Note that 
+\begin{align*}
+    \frac{\partial^2}{\partial \theta_{\ell} \theta_{\ell'}}\cL_{\cS}(\Theta) &= \frac{-1}{n} \frac{\partial}{\partial \theta_{\ell}} \sum_{i \in \cS} \sum_{j \in [M_i]} \Big(\delta(y_{i,j} = \ell) - p(y_{i,j} = \ell| \x_{i,j};\Theta)\Big) \x_{i,j}\\
+    &= \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \Bigg(\frac{\partial}{\partial \theta_{\ell'}} p(y_{i,j} = \ell| \x_{i,j};\Theta)\Bigg) \x_{i,j}^T \\
+    &= \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} p(y_{i,j} = \ell| \x_{i,j};\Theta)\Big(\delta(\ell = \ell') - p(y_{i,j} = \ell| \x_{i,j};\Theta)\Big)\x_{i,j}\x_{i,j}^\top
+\end{align*}
+and therefore, the Hessian of the loss is given by
+\begin{align}
+    \nabla^2 \cL_{\cS}(\Theta) = \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \Big(\mathbf{diag}(p(y_{i,j}| \x_{i,j};\Theta)) - p(y_{i,j}| \x_{i,j};\Theta)p(y_{i,j}| \x_{i,j};\Theta)^\top \Big) \otimes \x_{i,j}\x_{i,j}^\top
+    \label{eq:hessian_app}
+\end{align}
+Now note that $p(y_{i,j}| \x_{i,j};\Theta) \geq e^{-2\alpha}$ where $\sup_{\ell,i,j} \big|\Theta_{\ell}^\top \x_{i,j}\big| \leq \alpha$.
+
+Therefore 
+\begin{align}
+    \nabla^2 \cL_{\cS}(\Theta) = \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \Big(e^{-2\alpha} \mathbf{I}_{L\times L} - e^{-4\alpha} \ones\ones^{\top} \Big) \otimes \x_{i,j}\x_{i,j}^\top
+    \label{eq:hessian_lower}
+\end{align}
+Assume $\Big(e^{-2\alpha} \mathbf{I}_{L\times L} - e^{-4\alpha} \ones\ones^{\top} \Big) \succeq \gamma \mathbf{I_{l\times L}}$ for some $\gamma > 0$. Then we have
+\begin{align}
+    \nabla^2 \cL_{\cS}(\Theta) \succeq \frac{1}{n} \sum_{i \in \cS} \sum_{j \in [M_i]} \gamma \mathbf{I_{L \times L}} \otimes \x_{i,j}\x_{i,j}^\top
+    \label{eq:hessian_lower_gamma}
+\end{align}
+\end{proof}
+
+% {\color{blue}
+% \subsection{Kiran's proof sketch}
+% \begin{align*}
+% \cL_{\cS}(\Theta)
+% &= - \log \left(\frac{\exp(\Theta_\sigma^\top x)}{\overset{L}{\underset{\ell' = 1}{\sum}}\exp(\Theta_{\ell'}^\top x)}\right) \\
+% &= - \Theta_\sigma^\top x + \log \left({\overset{L}{\underset{\ell' = 1}{\sum}}\exp(\Theta_{\ell'}^\top x)}\right) \\
+% \end{align*}
+% Gradient
+% \begin{align}
+% \nabla \cL_{\cS}(\Theta) &= -e_\sigma x^\top + \frac{{\sum_{\ell = 1}^L\exp(\Theta_{\ell}^\top x)} e_\ell x^\top}{\sum_{\ell' = 1}^L\exp(\Theta_{\ell'}^\top x)}
+% \end{align}
+% where $(e_i)_k = \id\{k = i\}$. For simplicity let $p \in \Delta^{L}$ (simplex), such that $p_\ell = \exp(\Theta_{\ell}^\top x)/(\sum_{\ell'=1}^L \exp(\Theta_{\ell'}^\top x))$. Then we can re-write gradient as
+% \begin{align}
+% \nabla \cL_{\cS}(\Theta) &= -e_\sigma x^\top + p x^\top = (-e_\sigma + p) \otimes x
+% \end{align}
+
+% Hessian
+% \begin{align}
+% \nabla^2 \cL_{\cS}(\Theta) 
+% &= \frac{{\sum_{\ell = 1}^L\exp(\Theta_{\ell}^\top x)} (e_\ell x^\top) \otimes (e_\ell x^\top)}{\sum_{\ell' = 1}^L\exp(\Theta_{\ell'}^\top x)} - \frac{({\sum_{\ell = 1}^L\exp(\Theta_{\ell}^\top x)} e_\ell x^\top) \otimes ({\sum_{\ell = 1}^L\exp(\Theta_{\ell}^\top x)} e_\ell x^\top)}{(\sum_{\ell' = 1}^L\exp(\Theta_{\ell'}^\top x))^2} \\
+% &= (\diag(p) - p p^\top ) \otimes (x x^\top) \\
+% &\succeq (e^{-2\alpha} \mathbf{I}_{L \times L} - e^{-4\alpha} \ones \ones^\top ) \otimes (x x^\top)
+% \end{align}
+
+% Last inequality uses Remark 31 from \url{https://www.jmlr.org/papers/volume19/17-607/17-607.pdf} and $p_\ell \geq e^{-2\alpha}$ (see paper for defintion of $\alpha$).
+
+% Using $(A \otimes B)^{-1} = A^{-1} \otimes B^{-1}$ (check) we get
+% \begin{align}
+% &\langle \nabla \cL_{\cS}(\Theta), (\nabla^2 \cL_{\cS}(\Theta))^{-1} \nabla \cL_{\cS}(\Theta) \rangle \\
+% &= ((-e_\sigma + p)^\top (e^{-2\alpha} \mathbf{I}_{L \times L} - e^{-4\alpha} \ones \ones^\top )^{-1} (-e_\sigma + p)) \times (x^\top (xx^\top)^{-1} x)
+% \end{align}
+% Note that $\ones^\top (-e_\sigma + p) = 0$. Then using Sherman–Morrison formula \url{https://en.wikipedia.org/wiki/Sherman%E2%80%93Morrison_formula} we get get
+% \begin{align}
+% &\langle \nabla \cL_{\cS}(\Theta), (\nabla^2 \cL_{\cS}(\Theta))^{-1} \nabla \cL_{\cS}(\Theta) \rangle \\
+% &= e^{-2\alpha} (1 - 2p_\sigma + \|p\|_2^2) \times 1 \\
+% &\leq 2e^{-2\alpha}
+% \end{align}}

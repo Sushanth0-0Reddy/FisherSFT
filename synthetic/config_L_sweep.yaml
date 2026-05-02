@@ -1,0 +1,50 @@
+# L sweep (vocabulary size num_tokens = L): 10, 20, 40, 80 — one pickle per (L, σ).
+# See synthetic_plots_L_sweep.ipynb. Requires `num_tokens_list` in this file so
+# synthetic.py writes `output_path` names like ..._L_10_sigma_1.pkl.
+
+seed: 0
+
+d: 10
+# Ignored when `num_tokens_list` is set (each run uses its own L).
+num_tokens: 20
+num_tokens_list: [10, 20, 40, 80]
+num_sentences: 10000
+sigma_list: [1, 2, 4, 8]
+sigma: 1
+
+geom_p_train: 0.5
+geom_p_val: 0.5
+
+runs: 10
+
+timing_log: false
+
+alloc_n: 10000
+
+n_list:
+  segments:
+    - start: 100
+      stop: 2000
+      step: 100
+    - start: 2000
+      stop: 10001
+      step: 1000
+
+methods:
+  - Uniform
+  - OD
+  - Sentence
+  - Average
+  - kde
+  - Cluster
+
+kde:
+  B: 100
+  R: 20
+
+cluster:
+  n_clusters: 20
+  lambda: 0.1
+  random_state: 0
+
+output_path: "./results_L_sweep/results_synthetic.pkl"

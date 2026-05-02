@@ -1,0 +1,66 @@
+\textbf{Objective:} Our objective is to 
+each $\x_{i,j} \in \R^d, \forall i, j$, represents a word vector and $T(i)$ is the number of words in sentence $i$. Note that the number of tokens/words in every sentence could potentially be different. Our goal is to to train the model using next word prediction, i.e., given tokens $\x_{i,1}, \x_{i,2},\ldots,\x_{i,t}$, predict the next word $y_{t+1}$. In the context of fine-tuning an LLM, $\x_{i,j}$ represents the features of the pre-logit layer. 
+
+\textbf{Objective}: Our objective is to train the model on a subset of $n$ sentences. One simple approach would be to sample the $n$ sentences uniformly at random from the $N$ sentences. We rather propose a greedy Optimal Design (OD) strategy for sampling sentences with the most information content.
+
+ 
+
+{\color{blue}I suggest the following notation:
+
+* We have $N$ sentences. Sentences are indexed by $i \in [N]$. Sentence $i$ has $N_i$ tokens. Tokens in any sentence $i$ are indexed by $j \in [N_i]$.
+
+* We have $L$ distinct tokens. The index of token $j$ in sentence $i$ is $y_{i, j} \in [L]$. Therefore, sentence $i$ is a vector of length $N_i$, $y_i = (y_{i, j})_{j \in [N_i]}$, and the dataset of all $N$ sentences is $\cD = \{y_i\}_{i \in [N]}$.
+
+* A subset of selected sentences is $\cS \subseteq [N]$.
+
+* We also define a representation of history up to token $j$ in sentences $i$, $x_{i, j} \in \mathbb{R}^d$. This is a later to be defined function of $(y_{i, k})_{k \in [j - 1]}$. We define $(y_{i, k})_{k \in [0]} = ()$.
+
+Let
+\begin{align}
+  \cL_S(\Theta)
+  = \sum_{i \in S} \sum_{j = 1}^{N_i} \log p(y_{i, j} \mid x_{i, j}; \Theta)
+  \label{loglik}
+\end{align}
+be the optimized log-likelihood, where $\Theta = (\theta_\ell)_{\ell \in [L]}$. Here $\theta_\ell \in \mathbb{R}^d$ and $\Theta \in \mathbb{R}^{d \times L}$. {\color{red}Define $p(y_{i, j} \mid x_{i, j}; \Theta)$.} \todobin{We need to think of how to include regularization.}
+
+Suppose that the log-likelihood in \eqref{loglik} concentrates at a single point as the number of observations $S$ increases. Then the rate of the concentration can be measured by the curvature of \eqref{loglik} at $\Theta_*$, which can be measured by its Hessian. The Hessian of \eqref{eq:loglik} is
+\begin{align}
+  \nabla^2 \cL_S(\Theta)
+  = \sum_{i \in S} \sum_{j = 1}^{N_i}
+  \nabla^2 \log p(y_{i, j} \mid x_{i, j}; \Theta)\,.
+  \label{eq:hessian}
+\end{align}
+{\color{red}Define $\nabla^2 \log p(y_{i, j} \mid x_{i, j}; \Theta)$ and work out the closed from. Double check with Section 10.3 of \url{https://github.com/probml/pml-book/releases/latest/download/book1.pdf}.}
+
+We greedily maximize the log determinant of $\nabla^2 \cL_S(\Theta)$. We would like to stress that the exact maximization is impossible because $\Theta_*$ is unknown. To get around this issue, we bound $\nabla^2 \cL_S(\Theta)$ from below, in the PSD sense, as follows. {\color{red}Derive $\Theta$-independent $c$ in
+\begin{align}
+  \nabla^2 \log p(y_{i, j} \mid x_{i, j}; \Theta)
+  \succeq c \, x_{i, j} x_{i, j}^\top\,.
+  \label{eq:lower bound}
+\end{align}
+Use the assumption that $\|x_{i, j}\|_2 \leq 1$ and $\|\theta_\ell\|_2 \leq 1$.}
+
+The last remaining step is to analyze our approach.
+
+
+\textbf{Analysis}
+
+We can do a simplified or more complex analysis. I am not sure that we will have time for the latter. Let me start with the bare minimum. The bare minimum is:
+
+1. Extend Section 3 of "Optimal Design for Human Feedback" to covariance matrices $V_\pi = \sum_{i = 1}^N \pi(i) A_i A_i^\top$, where $A_i \in \mathbb{R}^{d \times N_i}$. This should be copy \& paste. Nothing in the proofs uses that $A_i$ have the same number of columns.
+
+2. Extend Lemma 2 and Theorem 3 (Section 4.2) to multinomial logistic regression. You can use any self-normalizing bound to start with. Note that self-normalizing bounds for the bandit setting (adaptive data collection) automatically hold for non-adaptive data collection (our setting). The difference is only in log factors, which we do not care about. The Lipschitz factor of multinomial logistic regression should be $1 / 4$, the same as in logistic regression.
+
+The above gives us guarantees for data logged according to the optimal design. The issue is that we already have a logged dataset and thus maximize $\log\det$ directly. We have two option here:
+
+1. We wing it and informally argue that these are roughly equivalent. This is true.
+
+2. We formally analyze the error. I would proceed as follows:
+
+a. Greedy maximization of $\log\det$ is $1 - 1 / e$ optimal. This allows us to relate the $\log\det$ of our greedy solution and that of the optimal discrete allocation.
+
+b. Assume that the $\log\det$ of the optimal discrete allocation and that of the optimal design (relaxed allocation) are close. In a sense, this says that our dataset has enough diversity. Because of (a), I would go with a multiplicative factor.
+
+c. The above implies that our discrete allocation is similar to that of the optimal design. Therefore, our maximum prediction error decreases at the same rate as that according to the optimal design.
+
+d. Now we chain all claims and get the final bound.}

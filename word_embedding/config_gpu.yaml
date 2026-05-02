@@ -1,0 +1,45 @@
+# GPU wrapper config (same fields as word_embedding/config.yaml; paths may differ).
+
+seed: 0
+
+d: 10
+num_tokens: 10
+num_sentences: 20000
+sigma_list: [1, 2, 4, 8]
+sigma: 1
+
+geom_p_train: 0.8
+geom_p_val: 0.5
+
+runs: 50
+alloc_n: 20000
+
+n_list:
+  start: 1000
+  stop: 2000
+  step: 200
+
+methods:
+  - Uniform
+  - OD
+  - Sentence
+  - Average
+  - kde
+  - Cluster
+
+kde:
+  B: 10
+  R: 5
+  seed: 42
+
+cluster:
+  n_clusters: 10
+  lambda: 0.1
+  random_state: 0
+
+gpu:
+  enabled: true
+  device: auto   # auto | cuda | mps | cpu
+  dtype: float32 # float32 | float64
+
+output_path: "./results_X_sigma_sweep/results_word_gpu.pkl"

@@ -1,0 +1,10 @@
+numpy<2
+scipy
+torch
+tqdm
+pyyaml
+matplotlib
+gensim
+scikit-learn
+jupyter
+ipykernel

@@ -1,0 +1,43 @@
+seed: 0
+
+# Data Parameters
+d: 10
+num_tokens: 10
+num_sentences: 5000     # Reduced from 20000 for speed
+sigma_list: [1, 2, 4, 8]
+sigma: 1
+
+geom_p_train: 0.8
+geom_p_val: 0.5
+
+# Experiment Parameters
+runs: 3                 # Reduced from 10 for speed
+alloc_n: 5000           # Must equal num_sentences for full-N train CE
+
+# Evaluation Points (Sample sizes to test)
+n_list:
+  start: 200
+  stop: 1200
+  step: 300            # Will test roughly [200, 500, 800, 1100]
+
+# Methods to compare
+methods:
+  - Uniform
+  - OD
+  - Sentence
+  - Average
+  # - kde      # Commented out slow baselines for quick check
+  # - Cluster  # Commented out slow baselines for quick check
+
+# Baseline Parameters (if enabled)
+kde:
+  B: 10
+  R: 5
+  seed: 42
+
+cluster:
+  n_clusters: 10
+  lambda: 0.1
+  random_state: 0
+
+output_path: "./results_X_sigma_sweep/results_word_quick.pkl"
